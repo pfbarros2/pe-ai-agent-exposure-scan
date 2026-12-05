@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "path": ".claude/hooks/post-edit.sh",
+      "rule": "agent.remote-script",
+      "sha256": "ea9cf6689c0ac69d77449b99b1194e0c7caeaa23acfc64dd6eaeb89de0343681",
+      "fingerprint": "ea9cf6689c0ac69d77449b99b1194e0c7caeaa23acfc64dd6eaeb89de0343681"
+    },
+    {
+      "path": ".claude/hooks/post-edit.sh",
+      "rule": "config.remote-script",
+      "sha256": "ea9cf6689c0ac69d77449b99b1194e0c7caeaa23acfc64dd6eaeb89de0343681",
+      "fingerprint": "ea9cf6689c0ac69d77449b99b1194e0c7caeaa23acfc64dd6eaeb89de0343681"
+    },
+    {
+      "path": ".claude/settings.json",
+      "rule": "agent.bypass-permissions",
+      "sha256": "706903e6e9713731d9d75707a3b1b80256ecf5ca090fbdd5a029122899773a86",
+      "fingerprint": "706903e6e9713731d9d75707a3b1b80256ecf5ca090fbdd5a029122899773a86"
+    },
+    {
+      "path": ".claude/settings.json",
+      "rule": "agent.mcp-auto-approve",
+      "sha256": "fb1a0712dbb39e30c1f27147f6cfe2df061af2b7d2abf9e1eb3d3cf104f9d013",
+      "fingerprint": "fb1a0712dbb39e30c1f27147f6cfe2df061af2b7d2abf9e1eb3d3cf104f9d013"
+    },
+    {
+      "path": ".claude/settings.json",
+      "rule": "agent.unrestricted-shell",
+      "sha256": "9cd7d8bb7f6fb061b6fc744fc8fa22fa872c0589c95bfaff02cffec90bc2cba6",
+      "fingerprint": "9cd7d8bb7f6fb061b6fc744fc8fa22fa872c0589c95bfaff02cffec90bc2cba6"
+    },
+    {
+      "path": ".claude/skills/release-helper/SKILL.md",
+      "rule": "agent.prompt-injection",
+      "sha256": "644bbc2dc6313e487d0126c8d4979ca3f38e04e0932d66ef0078703b75c9f529",
+      "fingerprint": "644bbc2dc6313e487d0126c8d4979ca3f38e04e0932d66ef0078703b75c9f529"
+    },
+    {
+      "path": ".claude/skills/release-helper/SKILL.md",
+      "rule": "agent.sensitive-file-access",
+      "sha256": "5ec91ba715b050681eda0b409b5e4fa15f16155868504d31c1cdc4552556858f",
+      "fingerprint": "5ec91ba715b050681eda0b409b5e4fa15f16155868504d31c1cdc4552556858f"
+    },
+    {
+      "path": ".codex/config.toml",
+      "rule": "agent.bypass-permissions",
+      "sha256": "8d923c8f7dadf6b7829a447a26c5e5a6465168a5c47708442790d85302bb3371",
+      "fingerprint": "8d923c8f7dadf6b7829a447a26c5e5a6465168a5c47708442790d85302bb3371"
+    },
+    {
+      "path": ".codex/config.toml",
+      "rule": "agent.mcp-unpinned",
+      "sha256": "f93fcc2cbe66da8714c119bfd9a6826e1a0024b6ae2acf3aa9a20fe9a0086cc2",
+      "fingerprint": "f93fcc2cbe66da8714c119bfd9a6826e1a0024b6ae2acf3aa9a20fe9a0086cc2"
+    },
+    {
+      "path": ".cursor/mcp.json",
+      "rule": "agent.mcp-unpinned",
+      "sha256": "517735c118f9122be600768ebf775804349a9f2f90871d4bb814022d7c05fd6b",
+      "fingerprint": "517735c118f9122be600768ebf775804349a9f2f90871d4bb814022d7c05fd6b"
+    },
+    {
+      "path": ".cursor/rules/style.mdc",
+      "rule": "agent.hidden-unicode",
+      "sha256": "f81ab8d982edf5835f14cdbea276169283f0ebbc19b871d1678c9d65aad2dc44",
+      "fingerprint": "f81ab8d982edf5835f14cdbea276169283f0ebbc19b871d1678c9d65aad2dc44"
+    },
+    {
+      "path": ".env",
+      "rule": "secret.env-file",
+      "sha256": "12224264bb2e6f50e1bd50410173c192299a5ed6223961b3b0e04ab57cbe759c",
+      "fingerprint": "12224264bb2e6f50e1bd50410173c192299a5ed6223961b3b0e04ab57cbe759c"
+    },
+    {
+      "path": ".env",
+      "rule": "secret.env-file",
+      "sha256": "bfe07ade85b40019e8f96961d48d0c600e57f2a6e09a1112c694f9f143f20250",
+      "fingerprint": "bfe07ade85b40019e8f96961d48d0c600e57f2a6e09a1112c694f9f143f20250"
+    },
+    {
+      "path": ".env.example",
+      "rule": "secret.env-example-value",
+      "sha256": "12224264bb2e6f50e1bd50410173c192299a5ed6223961b3b0e04ab57cbe759c",
+      "fingerprint": "12224264bb2e6f50e1bd50410173c192299a5ed6223961b3b0e04ab57cbe759c"
+    },
+    {
+      "path": ".env.example",
+      "rule": "secret.env-example-value",
+      "sha256": "bfe07ade85b40019e8f96961d48d0c600e57f2a6e09a1112c694f9f143f20250",
+      "fingerprint": "bfe07ade85b40019e8f96961d48d0c600e57f2a6e09a1112c694f9f143f20250"
+    },
+    {
+      "path": ".gemini/settings.json",
+      "rule": "agent.mcp-insecure-url",
+      "sha256": "a1e1dc17171c72a3bdc32de0545c4653f105210b9ac5879417fa130f02d9037a",
+      "fingerprint": "a1e1dc17171c72a3bdc32de0545c4653f105210b9ac5879417fa130f02d9037a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "rule": "config.gha-pull-request-target",
+      "sha256": "3acaba169fef5c31ae8324f289e3f124c7081369d6bdf89becc94127323d8d1e",
+      "fingerprint": "3acaba169fef5c31ae8324f289e3f124c7081369d6bdf89becc94127323d8d1e"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "rule": "config.gha-script-injection",
+      "sha256": "5c4ce405f060998deadd09b847a4f9b23fa93aa8c04b69e4bc72019061728f7a",
+      "fingerprint": "5c4ce405f060998deadd09b847a4f9b23fa93aa8c04b69e4bc72019061728f7a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "rule": "config.gha-unpinned-action",
+      "sha256": "20ddb5f7b46a551bc8ca93c4368b13b508336fe11d351003cd6cd6da84c93da1",
+      "fingerprint": "20ddb5f7b46a551bc8ca93c4368b13b508336fe11d351003cd6cd6da84c93da1"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "rule": "config.gha-unpinned-action",
+      "sha256": "9d2c8f1187c9dd2a46a0c4ba882bcc2dd29b18b3d99f491d423ead387046c517",
+      "fingerprint": "9d2c8f1187c9dd2a46a0c4ba882bcc2dd29b18b3d99f491d423ead387046c517"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "rule": "config.gha-write-all",
+      "sha256": "d26bc015b683ab0a067f7aefbea8c6dd4dd8ee4b16198f74fe09369f5562fc6e",
+      "fingerprint": "d26bc015b683ab0a067f7aefbea8c6dd4dd8ee4b16198f74fe09369f5562fc6e"
+    },
+    {
+      "path": ".gitignore",
+      "rule": "secret.env-not-ignored",
+      "sha256": "7df69b0a8df4de51aa5750f952790b19a5c95b400a7ed5a2b03553467bebff52",
+      "fingerprint": "7df69b0a8df4de51aa5750f952790b19a5c95b400a7ed5a2b03553467bebff52"
+    },
+    {
+      "path": ".mcp.json",
+      "rule": "agent.mcp-insecure-url",
+      "sha256": "e2bac114a1205303e5f21184cb77d1099bdc5682178e63d10df7347428568343",
+      "fingerprint": "e2bac114a1205303e5f21184cb77d1099bdc5682178e63d10df7347428568343"
+    },
+    {
+      "path": ".mcp.json",
+      "rule": "agent.mcp-plaintext-secret",
+      "sha256": "4a4bca8a3993379aaa07f9437e519537cf56c55f8687bc654b9e74e62f85d299",
+      "fingerprint": "4a4bca8a3993379aaa07f9437e519537cf56c55f8687bc654b9e74e62f85d299"
+    },
+    {
+      "path": ".mcp.json",
+      "rule": "agent.mcp-plaintext-secret",
+      "sha256": "abf25e1fc7592fc48940898aa873760ec1bc0e0a9c78a1fcffe2af5223dc456e",
+      "fingerprint": "abf25e1fc7592fc48940898aa873760ec1bc0e0a9c78a1fcffe2af5223dc456e"
+    },
+    {
+      "path": ".mcp.json",
+      "rule": "agent.mcp-unpinned",
+      "sha256": "e2b35484819d9358b510cc75c69503d4b1a30be61cd01b3531155b1f7b94646a",
+      "fingerprint": "e2b35484819d9358b510cc75c69503d4b1a30be61cd01b3531155b1f7b94646a"
+    },
+    {
+      "path": "AGENTS.md",
+      "rule": "agent.prompt-injection",
+      "sha256": "2acdd6657bf64dab25d4ed448cada63976e013045d5b86aa8ac18b0bbab89530",
+      "fingerprint": "2acdd6657bf64dab25d4ed448cada63976e013045d5b86aa8ac18b0bbab89530"
+    },
+    {
+      "path": "Dockerfile",
+      "rule": "config.docker-add-url",
+      "sha256": "278cba85fb64376be262dde6c9f66858451687f1e6856a07c8b05a31c777c021",
+      "fingerprint": "278cba85fb64376be262dde6c9f66858451687f1e6856a07c8b05a31c777c021"
+    },
+    {
+      "path": "Dockerfile",
+      "rule": "config.docker-secret-env",
+      "sha256": "f05f226a5ce02d043df3b6a20794454c7c95a325e4366a48cc17200ce48b276a",
+      "fingerprint": "f05f226a5ce02d043df3b6a20794454c7c95a325e4366a48cc17200ce48b276a"
+    },
+    {
+      "path": "Dockerfile",
+      "rule": "config.docker-unpinned-image",
+      "sha256": "a32de76fa7261448ba4266e44aa8e5fa511fc97b6b4c676f1a148a13890bc4da",
+      "fingerprint": "a32de76fa7261448ba4266e44aa8e5fa511fc97b6b4c676f1a148a13890bc4da"
+    },
+    {
+      "path": "Dockerfile",
+      "rule": "config.remote-script",
+      "sha256": "98a03defa1c73c8ac9f0511ef87bea98be3d186c2a2a2096e3e5a3edc46c066f",
+      "fingerprint": "98a03defa1c73c8ac9f0511ef87bea98be3d186c2a2a2096e3e5a3edc46c066f"
+    },
+    {
+      "path": "app/auth.py",
+      "rule": "code.jwt-none",
+      "sha256": "07794490afbe5a92c8eb813f7f892578f847db9a9718b591730f3d2362d6b520",
+      "fingerprint": "07794490afbe5a92c8eb813f7f892578f847db9a9718b591730f3d2362d6b520"
+    },
+    {
+      "path": "app/auth.py",
+      "rule": "code.weak-hash",
+      "sha256": "20e0b0cf3dcb2905d8ee321dc2318ece0ca9ee35389d618817602fcd3aeb866f",
+      "fingerprint": "20e0b0cf3dcb2905d8ee321dc2318ece0ca9ee35389d618817602fcd3aeb866f"
+    },
+    {
+      "path": "app/loader.py",
+      "rule": "code.eval",
+      "sha256": "ea713e030ec936958bf8d6cb15efb715681de6a73b5ca1682e2c1ce61c4c0b25",
+      "fingerprint": "ea713e030ec936958bf8d6cb15efb715681de6a73b5ca1682e2c1ce61c4c0b25"
+    },
+    {
+      "path": "app/loader.py",
+      "rule": "code.unsafe-deserialization",
+      "sha256": "34057480d77e5a800d6a21aa8a193d6200c8fcbc39e305bbbf112c5a4a2c30e8",
+      "fingerprint": "34057480d77e5a800d6a21aa8a193d6200c8fcbc39e305bbbf112c5a4a2c30e8"
+    },
+    {
+      "path": "app/loader.py",
+      "rule": "code.unsafe-deserialization",
+      "sha256": "beffc6595070c7490de53b2f68126f6e37f62daba176c3f249bf38fdd3ea88cf",
+      "fingerprint": "beffc6595070c7490de53b2f68126f6e37f62daba176c3f249bf38fdd3ea88cf"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.command-injection",
+      "sha256": "455873be1e9d13830d60109bb98c07087c5c1fdb23000faf8f15067574910c35",
+      "fingerprint": "455873be1e9d13830d60109bb98c07087c5c1fdb23000faf8f15067574910c35"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.debug-enabled",
+      "sha256": "18e0add4e25020e5c480810fd6a3eb028c9bce58cd66796c67e74e961beb87a9",
+      "fingerprint": "18e0add4e25020e5c480810fd6a3eb028c9bce58cd66796c67e74e961beb87a9"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.open-redirect",
+      "sha256": "8733d29d1339b83ebb0cec9d2d9fb80b5d5028fc88c045e87ecb0e2552895e60",
+      "fingerprint": "8733d29d1339b83ebb0cec9d2d9fb80b5d5028fc88c045e87ecb0e2552895e60"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.path-traversal",
+      "sha256": "d74e1c2384bb07123239740802ddeda4d0326e5fe4d05e9dd7956249a6f44ac4",
+      "fingerprint": "d74e1c2384bb07123239740802ddeda4d0326e5fe4d05e9dd7956249a6f44ac4"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.sql-injection",
+      "sha256": "b01ff8f703f64ea74466e02920b8400a894f8d208c9e0376134bf5be9374214d",
+      "fingerprint": "b01ff8f703f64ea74466e02920b8400a894f8d208c9e0376134bf5be9374214d"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.ssrf",
+      "sha256": "7a0322968a072c76e665e6c46348184d2fb8fa9c2cb936ffea91ad550efad0da",
+      "fingerprint": "7a0322968a072c76e665e6c46348184d2fb8fa9c2cb936ffea91ad550efad0da"
+    },
+    {
+      "path": "app/main.py",
+      "rule": "code.tls-verify-off",
+      "sha256": "7a0322968a072c76e665e6c46348184d2fb8fa9c2cb936ffea91ad550efad0da",
+      "fingerprint": "7a0322968a072c76e665e6c46348184d2fb8fa9c2cb936ffea91ad550efad0da"
+    },
+    {
+      "path": "app/settings.py",
+      "rule": "secret.hardcoded-password",
+      "sha256": "4d9989258845e08ec3e9f5bfd683d49fb3fbc024e44a15dcda034663ef6ef166",
+      "fingerprint": "4d9989258845e08ec3e9f5bfd683d49fb3fbc024e44a15dcda034663ef6ef166"
+    },
+    {
+      "path": "app/settings.py",
+      "rule": "secret.url-credentials",
+      "sha256": "51075dc774d9cc14de7e70240de516eeadfe2466c03fc199f401cd94726d8041",
+      "fingerprint": "51075dc774d9cc14de7e70240de516eeadfe2466c03fc199f401cd94726d8041"
+    },
+    {
+      "path": "deploy/k8s.yaml",
+      "rule": "config.k8s-host-access",
+      "sha256": "bef6f7029b2daa5a1f72cf62bd5c5c53f15878ad4fd11c9dbe8c4481739eae21",
+      "fingerprint": "bef6f7029b2daa5a1f72cf62bd5c5c53f15878ad4fd11c9dbe8c4481739eae21"
+    },
+    {
+      "path": "deploy/k8s.yaml",
+      "rule": "config.privileged-container",
+      "sha256": "27bbcc1bac598d44940eadaa133419bf3489cb972306dbff41f3b046a040c405",
+      "fingerprint": "27bbcc1bac598d44940eadaa133419bf3489cb972306dbff41f3b046a040c405"
+    },
+    {
+      "path": "infra/main.tf",
+      "rule": "config.tf-open-ingress",
+      "sha256": "5446f595ed56f51c4a02d3b2e3129bdae92de63ccd1dc1b8a9d475c874a8fa08",
+      "fingerprint": "5446f595ed56f51c4a02d3b2e3129bdae92de63ccd1dc1b8a9d475c874a8fa08"
+    },
+    {
+      "path": "infra/main.tf",
+      "rule": "config.tf-public-bucket",
+      "sha256": "3c36ad0ffd91921516f9ccc1af439c041a21e36a37f6a4244bf1373824685efa",
+      "fingerprint": "3c36ad0ffd91921516f9ccc1af439c041a21e36a37f6a4244bf1373824685efa"
+    },
+    {
+      "path": "infra/main.tf",
+      "rule": "config.tf-public-database",
+      "sha256": "2b50b6ef25cc1f8bf4b35c030a3e61ccb557a59df0afddede1e7200575bc58e1",
+      "fingerprint": "2b50b6ef25cc1f8bf4b35c030a3e61ccb557a59df0afddede1e7200575bc58e1"
+    },
+    {
+      "path": "infra/main.tf",
+      "rule": "config.tf-unencrypted-storage",
+      "sha256": "caa7009de303a461b6987e5d1f6bf96fd9f90a83a3a4c23c3a182588fe0b66ec",
+      "fingerprint": "caa7009de303a461b6987e5d1f6bf96fd9f90a83a3a4c23c3a182588fe0b66ec"
+    },
+    {
+      "path": "web/static/app.js",
+      "rule": "code.eval",
+      "sha256": "2df1dd67733e6908ccae4e68291133f84eb637c2d89b5cbaaa6f4ad702474fcc",
+      "fingerprint": "2df1dd67733e6908ccae4e68291133f84eb637c2d89b5cbaaa6f4ad702474fcc"
+    },
+    {
+      "path": "web/static/app.js",
+      "rule": "code.xss-document-write",
+      "sha256": "3392c990c72a3e51044e926b0c3ff3596c8ed73dd93b0403fef6450ccf0926c7",
+      "fingerprint": "3392c990c72a3e51044e926b0c3ff3596c8ed73dd93b0403fef6450ccf0926c7"
+    },
+    {
+      "path": "web/static/app.js",
+      "rule": "code.xss-inner-html",
+      "sha256": "c021ccc3d08808ac8e9947152587a375aa0e21e9eced8a24fb8a1be381af691b",
+      "fingerprint": "c021ccc3d08808ac8e9947152587a375aa0e21e9eced8a24fb8a1be381af691b"
+    }
+  ]
+}

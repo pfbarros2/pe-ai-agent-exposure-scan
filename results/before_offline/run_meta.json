@@ -1,0 +1,22 @@
+{
+  "label": "before remediation, --offline (no dependency check)",
+  "tool": "safe-anything 1.2.1",
+  "tool_tag": "v1.2.1",
+  "tool_commit": "3e804d8bd96ef9a61eaa5cb9408e963a4ab9d5f4",
+  "binary_sha256": "5db8f9b35ad1bbe478fb98bcd128775aa31d8cfa385d837dfa760ed89e872729",
+  "args": [
+    "safe-anything",
+    "<workspace>",
+    "--json",
+    "--offline"
+  ],
+  "exit_code": 1,
+  "started_utc": "2026-12-05T10:22:17Z",
+  "elapsed_seconds": 0.09,
+  "files_scanned": 24,
+  "packages_checked": 8,
+  "dependency_check": {
+    "status": "skipped"
+  },
+  "findings": 54
+}

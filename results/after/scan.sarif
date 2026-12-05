@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets. Fix: Pin the action to a full commit SHA."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.gha-unpinned-action"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets. Fix: Pin the action to a full commit SHA."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.gha-unpinned-action"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The redirect target is taken from the request, so a crafted link can send users to any site from your domain (open redirect). Fix: Redirect only to a fixed path or a URL on an allow list; never pass request input straight to redirect."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.open-redirect"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 83
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The app runs in debug mode; the debugger can run code and leaks internals. Fix: Turn debug off outside local development (read it from the environment)."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.debug-enabled"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "lodash 4.18.0 has known vulnerabilities: GHSA-f23m-r3pf-42rh (lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt) Fix: Upgrade lodash to 4.18.1, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "PyJWT 2.14.0 has known vulnerabilities: GHSA-x33g-cr3x-6449 (PyJWT accepts inconsistent OKP x/d JWKs, causing public/private key identity confusion); GHSA-42vr-xj54-vc7v (PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / veri) Fix: Upgrade PyJWT to 2.15.0, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/static/app.js"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "document.write puts raw HTML into the page; with user input this is XSS. Fix: Build elements with the DOM API and set textContent instead."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.xss-document-write"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/erkamyaman/safe-anything",
+          "name": "safe-anything",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "document.write puts raw HTML into the page; with user input this is XSS."
+              },
+              "help": {
+                "markdown": "**Fix:** Build elements with the DOM API and set textContent instead.\n\nCWE-79, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)",
+                "text": "Fix: Build elements with the DOM API and set textContent instead.\n\nCWE-79, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+              "id": "code.xss-document-write",
+              "name": "code.xss-document-write",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-79",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "document.write puts raw HTML into the page; with user input this is XSS."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The redirect target is taken from the request, so a crafted link can send users to any site from your domain (open redirect)."
+              },
+              "help": {
+                "markdown": "**Fix:** Redirect only to a fixed path or a URL on an allow list; never pass request input straight to redirect.\n\nCWE-601, OWASP A01:2021 Broken Access Control\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)",
+                "text": "Fix: Redirect only to a fixed path or a URL on an allow list; never pass request input straight to redirect.\n\nCWE-601, OWASP A01:2021 Broken Access Control\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+              "id": "code.open-redirect",
+              "name": "code.open-redirect",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-601",
+                  "A01:2021 Broken Access Control"
+                ]
+              },
+              "shortDescription": {
+                "text": "The redirect target is taken from the request, so a crafted link can send users to any site from your domain (open redirect)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The app runs in debug mode; the debugger can run code and leaks internals."
+              },
+              "help": {
+                "markdown": "**Fix:** Turn debug off outside local development (read it from the environment).\n\nCWE-489, OWASP A05:2021 Security Misconfiguration\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)",
+                "text": "Fix: Turn debug off outside local development (read it from the environment).\n\nCWE-489, OWASP A05:2021 Security Misconfiguration\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+              "id": "code.debug-enabled",
+              "name": "code.debug-enabled",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-489",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              },
+              "shortDescription": {
+                "text": "The app runs in debug mode; the debugger can run code and leaks internals."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets."
+              },
+              "help": {
+                "markdown": "**Fix:** Pin the action to a full commit SHA.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html)",
+                "text": "Fix: Pin the action to a full commit SHA.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html",
+              "id": "config.gha-unpinned-action",
+              "name": "config.gha-unpinned-action",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-829",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A locked dependency version has a published advisory (OSV.dev)."
+              },
+              "help": {
+                "markdown": "**Fix:** Upgrade the package to the fixed version the advisory names, or read the advisory for workarounds if none is published.\n\nCWE-1395, OWASP A06:2021 Vulnerable and Outdated Components\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html)",
+                "text": "Fix: Upgrade the package to the fixed version the advisory names, or read the advisory for workarounds if none is published.\n\nCWE-1395, OWASP A06:2021 Vulnerable and Outdated Components\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
+              "id": "dependency.known-vulnerability",
+              "name": "dependency.known-vulnerability",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "dependency",
+                  "CWE-1395",
+                  "A06:2021 Vulnerable and Outdated Components"
+                ]
+              },
+              "shortDescription": {
+                "text": "A locked dependency version has a published advisory (OSV.dev)."
+              }
+            }
+          ],
+          "version": "1.2.1"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

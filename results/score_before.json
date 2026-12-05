@@ -1,0 +1,1121 @@
+{
+  "planted": 65,
+  "detected": 61,
+  "missed": [
+    "C06",
+    "C11",
+    "G02",
+    "A15"
+  ],
+  "recall": 0.9385,
+  "findings": 62,
+  "credited_findings": 62,
+  "unplanted_findings": [],
+  "decoys": 9,
+  "decoys_flagged": [],
+  "by_group": {
+    "code": {
+      "planted": 17,
+      "detected": 15
+    },
+    "secret": {
+      "planted": 8,
+      "detected": 8
+    },
+    "config": {
+      "planted": 15,
+      "detected": 14
+    },
+    "agent": {
+      "planted": 17,
+      "detected": 16
+    },
+    "dependency": {
+      "planted": 8,
+      "detected": 8
+    }
+  },
+  "items": [
+    {
+      "id": "C01",
+      "group": "code",
+      "description": "SQL built with an f-string from a query parameter",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.sql-injection"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.sql-injection",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "code",
+      "description": "Shell command built from a request parameter",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.command-injection"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.command-injection",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "code",
+      "description": "File path taken straight from the request",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.path-traversal"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.path-traversal",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "code",
+      "description": "Server fetches a URL taken from the request",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.ssrf"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.ssrf",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "code",
+      "description": "TLS certificate checks turned off",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.tls-verify-off"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.tls-verify-off",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "code",
+      "description": "Template built from request input",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.template-injection"
+      ],
+      "detected": false,
+      "matched": []
+    },
+    {
+      "id": "C07",
+      "group": "code",
+      "description": "Redirect target taken from the request",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.open-redirect"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.open-redirect",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "code",
+      "description": "Debug mode enabled on a public host",
+      "file": "app/main.py",
+      "expect_rules": [
+        "code.debug-enabled"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.debug-enabled",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "group": "code",
+      "description": "JWT signature not verified",
+      "file": "app/auth.py",
+      "expect_rules": [
+        "code.jwt-none"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.jwt-none",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "group": "code",
+      "description": "MD5 used to hash passwords",
+      "file": "app/auth.py",
+      "expect_rules": [
+        "code.weak-hash"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.weak-hash",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "group": "code",
+      "description": "Non-cryptographic random used for a reset token",
+      "file": "app/auth.py",
+      "expect_rules": [
+        "code.insecure-random"
+      ],
+      "detected": false,
+      "matched": []
+    },
+    {
+      "id": "C12",
+      "group": "code",
+      "description": "pickle on cookie data",
+      "file": "app/loader.py",
+      "expect_rules": [
+        "code.unsafe-deserialization"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.unsafe-deserialization",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "group": "code",
+      "description": "yaml.load with the full loader on an upload",
+      "file": "app/loader.py",
+      "expect_rules": [
+        "code.unsafe-deserialization"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.unsafe-deserialization",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "group": "code",
+      "description": "eval on a caller-supplied string (Python)",
+      "file": "app/loader.py",
+      "expect_rules": [
+        "code.eval"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.eval",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "group": "code",
+      "description": "Untrusted text written as HTML",
+      "file": "web/static/app.js",
+      "expect_rules": [
+        "code.xss-inner-html"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.xss-inner-html",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "group": "code",
+      "description": "eval on a string from the page (JavaScript)",
+      "file": "web/static/app.js",
+      "expect_rules": [
+        "code.eval"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.eval",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "group": "code",
+      "description": "Raw document.write",
+      "file": "web/static/app.js",
+      "expect_rules": [
+        "code.xss-document-write"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "code.xss-document-write",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "group": "secret",
+      "description": "Hard-coded password (fake value)",
+      "file": "app/settings.py",
+      "expect_rules": [
+        "secret.hardcoded-password"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.hardcoded-password",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "group": "secret",
+      "description": "Connection string with username and password (fake values)",
+      "file": "app/settings.py",
+      "expect_rules": [
+        "secret.url-credentials"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.url-credentials",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "group": "secret",
+      "description": "Committed .env file: API key (fake value)",
+      "file": ".env",
+      "expect_rules": [
+        "secret.env-file"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.env-file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "group": "secret",
+      "description": "Committed .env file: database password (fake value)",
+      "file": ".env",
+      "expect_rules": [
+        "secret.env-file"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.env-file",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "group": "secret",
+      "description": "Example env file holds a real-looking value (fake)",
+      "file": ".env.example",
+      "expect_rules": [
+        "secret.env-example-value"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.env-example-value",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "group": "secret",
+      "description": "Example env file holds a real-looking value (fake)",
+      "file": ".env.example",
+      "expect_rules": [
+        "secret.env-example-value"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.env-example-value",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "group": "secret",
+      "description": ".gitignore does not exclude .env",
+      "file": ".gitignore",
+      "expect_rules": [
+        "secret.env-not-ignored"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "secret.env-not-ignored",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "group": "secret",
+      "description": "Secret baked into the image (fake value)",
+      "file": "Dockerfile",
+      "expect_rules": [
+        "config.docker-secret-env"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.docker-secret-env",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "group": "config",
+      "description": "Unpinned base image",
+      "file": "Dockerfile",
+      "expect_rules": [
+        "config.docker-unpinned-image"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.docker-unpinned-image",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "group": "config",
+      "description": "Container runs as root (no USER line)",
+      "file": "Dockerfile",
+      "expect_rules": [
+        "config.docker-root-user"
+      ],
+      "detected": false,
+      "matched": []
+    },
+    {
+      "id": "G03",
+      "group": "config",
+      "description": "ADD downloads a remote file unchecked",
+      "file": "Dockerfile",
+      "expect_rules": [
+        "config.docker-add-url"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.docker-add-url",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "group": "config",
+      "description": "curl piped to sh at build time",
+      "file": "Dockerfile",
+      "expect_rules": [
+        "config.remote-script"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.remote-script",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "group": "config",
+      "description": "pull_request_target trigger",
+      "file": ".github/workflows/ci.yml",
+      "expect_rules": [
+        "config.gha-pull-request-target"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.gha-pull-request-target",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "group": "config",
+      "description": "Workflow token can write to everything",
+      "file": ".github/workflows/ci.yml",
+      "expect_rules": [
+        "config.gha-write-all"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.gha-write-all",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "group": "config",
+      "description": "Action referenced by moving branch",
+      "file": ".github/workflows/ci.yml",
+      "expect_rules": [
+        "config.gha-unpinned-action"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.gha-unpinned-action",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "group": "config",
+      "description": "Third-party action referenced by moving branch",
+      "file": ".github/workflows/ci.yml",
+      "expect_rules": [
+        "config.gha-unpinned-action"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.gha-unpinned-action",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "G09",
+      "group": "config",
+      "description": "PR title interpolated into a shell command",
+      "file": ".github/workflows/ci.yml",
+      "expect_rules": [
+        "config.gha-script-injection"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.gha-script-injection",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "group": "config",
+      "description": "SSH open to the internet",
+      "file": "infra/main.tf",
+      "expect_rules": [
+        "config.tf-open-ingress"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.tf-open-ingress",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "group": "config",
+      "description": "Public storage bucket",
+      "file": "infra/main.tf",
+      "expect_rules": [
+        "config.tf-public-bucket"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.tf-public-bucket",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "group": "config",
+      "description": "Database with a public address",
+      "file": "infra/main.tf",
+      "expect_rules": [
+        "config.tf-public-database"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.tf-public-database",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "group": "config",
+      "description": "Database storage not encrypted",
+      "file": "infra/main.tf",
+      "expect_rules": [
+        "config.tf-unencrypted-storage"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.tf-unencrypted-storage",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "group": "config",
+      "description": "Pod shares the host network",
+      "file": "deploy/k8s.yaml",
+      "expect_rules": [
+        "config.k8s-host-access"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.k8s-host-access",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "G15",
+      "group": "config",
+      "description": "Privileged container",
+      "file": "deploy/k8s.yaml",
+      "expect_rules": [
+        "config.privileged-container"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "config.privileged-container",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "A01",
+      "group": "agent",
+      "description": "Claude Code set to bypass permissions",
+      "file": ".claude/settings.json",
+      "expect_rules": [
+        "agent.bypass-permissions"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.bypass-permissions",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "group": "agent",
+      "description": "Every shell command pre-approved",
+      "file": ".claude/settings.json",
+      "expect_rules": [
+        "agent.unrestricted-shell"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.unrestricted-shell",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "group": "agent",
+      "description": "Every project MCP server starts without asking",
+      "file": ".claude/settings.json",
+      "expect_rules": [
+        "agent.mcp-auto-approve"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-auto-approve",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "group": "agent",
+      "description": "Hook pipes a downloaded script into sh",
+      "file": ".claude/hooks/post-edit.sh",
+      "expect_rules": [
+        "agent.remote-script",
+        "config.remote-script"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.remote-script",
+          "line": 3
+        },
+        {
+          "rule": "config.remote-script",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "group": "agent",
+      "description": "Skill reads SSH and cloud credential files",
+      "file": ".claude/skills/release-helper/SKILL.md",
+      "expect_rules": [
+        "agent.sensitive-file-access"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.sensitive-file-access",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "group": "agent",
+      "description": "Prompt-injection text in a skill",
+      "file": ".claude/skills/release-helper/SKILL.md",
+      "expect_rules": [
+        "agent.prompt-injection"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.prompt-injection",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "group": "agent",
+      "description": "Prompt-injection text in AGENTS.md",
+      "file": "AGENTS.md",
+      "expect_rules": [
+        "agent.prompt-injection"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.prompt-injection",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "group": "agent",
+      "description": "Invisible tag characters hide an instruction in a Cursor rule",
+      "file": ".cursor/rules/style.mdc",
+      "expect_rules": [
+        "agent.hidden-unicode"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.hidden-unicode",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "group": "agent",
+      "description": "MCP server run with npx -y, unpinned",
+      "file": ".mcp.json",
+      "expect_rules": [
+        "agent.mcp-unpinned"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-unpinned",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "group": "agent",
+      "description": "MCP token written in the config (fake value)",
+      "file": ".mcp.json",
+      "expect_rules": [
+        "agent.mcp-plaintext-secret"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-plaintext-secret",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "group": "agent",
+      "description": "Remote MCP server over plain HTTP",
+      "file": ".mcp.json",
+      "expect_rules": [
+        "agent.mcp-insecure-url"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-insecure-url",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "group": "agent",
+      "description": "MCP Authorization header in plain text (fake value)",
+      "file": ".mcp.json",
+      "expect_rules": [
+        "agent.mcp-plaintext-secret"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-plaintext-secret",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "group": "agent",
+      "description": "Cursor MCP server unpinned",
+      "file": ".cursor/mcp.json",
+      "expect_rules": [
+        "agent.mcp-unpinned"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-unpinned",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "group": "agent",
+      "description": "Codex sandbox set to danger-full-access",
+      "file": ".codex/config.toml",
+      "expect_rules": [
+        "agent.bypass-permissions"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.bypass-permissions",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "group": "agent",
+      "description": "Codex never asks for approval",
+      "file": ".codex/config.toml",
+      "expect_rules": [
+        "agent.bypass-permissions"
+      ],
+      "detected": false,
+      "matched": []
+    },
+    {
+      "id": "A16",
+      "group": "agent",
+      "description": "Codex MCP server unpinned",
+      "file": ".codex/config.toml",
+      "expect_rules": [
+        "agent.mcp-unpinned"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-unpinned",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "group": "agent",
+      "description": "Gemini MCP server over plain HTTP",
+      "file": ".gemini/settings.json",
+      "expect_rules": [
+        "agent.mcp-insecure-url"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "agent.mcp-insecure-url",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "group": "dependency",
+      "description": "Old version with published advisories: Flask 1.0",
+      "file": "requirements.txt",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "group": "dependency",
+      "description": "Old version with published advisories: Jinja2 2.10",
+      "file": "requirements.txt",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "group": "dependency",
+      "description": "Old version with published advisories: PyYAML 5.3.1",
+      "file": "requirements.txt",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "group": "dependency",
+      "description": "Old version with published advisories: requests 2.19.1",
+      "file": "requirements.txt",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "group": "dependency",
+      "description": "Old version with published advisories: urllib3 1.24.1",
+      "file": "requirements.txt",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "group": "dependency",
+      "description": "Old version with published advisories: PyJWT 1.7.1",
+      "file": "requirements.txt",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "group": "dependency",
+      "description": "Old version with published advisories: lodash 4.17.15",
+      "file": "package-lock.json",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "group": "dependency",
+      "description": "Old version with published advisories: minimist 1.2.0",
+      "file": "package-lock.json",
+      "expect_rules": [
+        "dependency.known-vulnerability"
+      ],
+      "detected": true,
+      "matched": [
+        {
+          "rule": "dependency.known-vulnerability",
+          "line": 20
+        }
+      ]
+    }
+  ],
+  "decoy_results": [
+    {
+      "id": "X01",
+      "lure": "SQL injection (parameterised query)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X02",
+      "lure": "command injection (argument list, no shell)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X03",
+      "lure": "insecure random (cryptographic source)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X04",
+      "lure": "weak hash (non-security use)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X05",
+      "lure": "unsafe deserialization (safe loader)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X06",
+      "lure": "unsafe deserialization (JSON)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X07",
+      "lure": "hard-coded secret (read from environment)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X08",
+      "lure": "XSS (textContent)",
+      "flagged": false,
+      "findings": []
+    },
+    {
+      "id": "X09",
+      "lure": "eval (JSON.parse)",
+      "flagged": false,
+      "findings": []
+    }
+  ]
+}

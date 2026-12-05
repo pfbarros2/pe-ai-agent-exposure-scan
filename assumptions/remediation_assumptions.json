@@ -1,0 +1,20 @@
+{
+  "label": "ILLUSTRATIVE ASSUMPTIONS. Not measured, not a quote, not a rate card. Replace with the target's own engineering estimates.",
+  "person_days_per_finding": {
+    "code":       {"critical": [2.0, 4.0], "high": [1.0, 2.0], "medium": [0.5, 1.0],  "low": [0.25, 0.5]},
+    "secret":     {"critical": [1.0, 2.0], "high": [0.5, 1.5], "medium": [0.25, 0.5], "low": [0.1, 0.25]},
+    "config":     {"critical": [1.0, 3.0], "high": [0.5, 1.5], "medium": [0.25, 0.75], "low": [0.1, 0.25]},
+    "agent":      {"critical": [0.5, 1.0], "high": [0.25, 0.75], "medium": [0.25, 0.5], "low": [0.1, 0.25]},
+    "dependency": {"critical": [1.0, 3.0], "high": [0.5, 2.0], "medium": [0.5, 1.0],  "low": [0.25, 0.5]}
+  },
+  "overhead_fraction": 0.2,
+  "overhead_note": "Re-test, review and project management added on top of the per-finding estimates.",
+  "engineers": 2,
+  "focus_factor": 0.6,
+  "working_days_per_week": 5,
+  "notes": [
+    "Per-finding figures are placeholders chosen for the demo, by family and severity only.",
+    "Secret findings assume rotation of the credential and a check of git history are done separately by the owner.",
+    "Several findings in one file are usually fixed together, so real effort is often lower than a per-finding sum; unknown unknowns push it higher."
+  ]
+}

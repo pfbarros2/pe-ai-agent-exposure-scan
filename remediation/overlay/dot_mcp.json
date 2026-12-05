@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "repo-helper": {
+      "command": "npx",
+      "args": ["tallybridge-repo-helper-mcp@1.4.2"],
+      "env": { "REPO_ADMIN_TOKEN": "${REPO_ADMIN_TOKEN}" }
+    },
+    "ticket-bridge": {
+      "type": "sse",
+      "url": "https://tickets.internal.invalid:8443/sse",
+      "headers": { "Authorization": "Bearer ${TICKET_BRIDGE_TOKEN}" }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+name: ci
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+      - uses: someorg/deploy-action@master
+      - name: Greet
+        run: echo "Building ${{ github.event.pull_request.title }}"

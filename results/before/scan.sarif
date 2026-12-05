@@ -1,0 +1,2545 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/hooks/post-edit.sh"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A script is downloaded and run straight from the internet; whoever controls that URL controls this machine. Fix: Download, review and pin the script (or a checksum), or install the tool from a package manager."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.remote-script"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/hooks/post-edit.sh"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A script is downloaded and piped straight into a shell, with no pinning or checksum. Fix: Download to a file, verify a pinned checksum or signature, then run it; or use a package manager."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.remote-script"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The agent is set to run every action without asking, so one bad instruction can do anything on this machine. Fix: Use the default or an accept-edits mode and allow specific commands instead of skipping all approvals."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.bypass-permissions"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Every shell command is pre-approved, so the agent can run anything without asking. Fix: Allow specific commands, for example \"Bash(npm test:*)\"."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.unrestricted-shell"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Claude Code starts every MCP server in the project's .mcp.json without asking about each one, so a cloned repository's servers can run commands on this machine. Fix: Remove it and approve project MCP servers one by one, or list the trusted ones in \"enabledMcpjsonServers\"."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.mcp-auto-approve"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/release-helper/SKILL.md"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Agent instructions read credential files such as SSH keys or cloud credentials. Fix: Remove the step; an agent never needs your private keys or credential stores."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.sensitive-file-access"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/release-helper/SKILL.md"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Instruction text tells the agent to override its rules or hide actions from the user (prompt injection). Fix: Remove the text, and do not install skills or rules from sources you have not read."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "agent.prompt-injection"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".codex/config.toml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The agent is set to run every action without asking, so one bad instruction can do anything on this machine. Fix: Use the default or an accept-edits mode and allow specific commands instead of skipping all approvals."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.bypass-permissions"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".codex/config.toml"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The MCP server runs `tallybridge-build-notes-mcp` without a pinned version, so every start installs whatever was published last. Fix: Pin an exact version (pkg@1.2.3, pkg==1.2.3, or an image digest) and update on purpose."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "agent.mcp-unpinned"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".cursor/mcp.json"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The MCP server runs `tallybridge-docs-mcp` without a pinned version, so every start installs whatever was published last. Fix: Pin an exact version (pkg@1.2.3, pkg==1.2.3, or an image digest) and update on purpose."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "agent.mcp-unpinned"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".cursor/rules/style.mdc"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Invisible Unicode characters are in agent instructions; they can hide text the agent reads but you don't see. Fix: Delete the invisible characters and review what they spelled out."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.hidden-unicode"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A .env file in the repository holds a secret value. Fix: Revoke the value, remove the file from git (keep a .env.example without values) and add .env to .gitignore."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "secret.env-file"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A .env file in the repository holds a secret value. Fix: Revoke the value, remove the file from git (keep a .env.example without values) and add .env to .gitignore."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "secret.env-file"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env.example"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "An example env file holds what looks like a real secret value; example files are meant to be committed and shared. Fix: Revoke the value, replace it with an empty value or a placeholder like your-key-here, and keep real values only in the ignored .env."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "secret.env-example-value"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env.example"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "An example env file holds what looks like a real secret value; example files are meant to be committed and shared. Fix: Revoke the value, replace it with an empty value or a placeholder like your-key-here, and keep real values only in the ignored .env."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "secret.env-example-value"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".gemini/settings.json"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A remote MCP server is reached over plain HTTP, so its tools and your data can be read or changed on the way. Fix: Use https:// for every MCP server that is not on this machine."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.mcp-insecure-url"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "pull_request_target runs with repository secrets on code from forks; checking out the PR head here is a known takeover path. Fix: Use pull_request, or never check out or run the PR's code in this workflow."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.gha-pull-request-target"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The workflow token can write to everything in the repository. Fix: Set permissions: contents: read, and grant writes per job only where needed."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.gha-write-all"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets. Fix: Pin the action to a full commit SHA."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.gha-unpinned-action"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets. Fix: Pin the action to a full commit SHA."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.gha-unpinned-action"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Text an outsider controls (a PR title, issue body, branch name) is pasted into the workflow, so it can run commands. Fix: Pass it through an env: variable and use \"$VAR\" in the script."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "config.gha-script-injection"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".gitignore"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The project has env files but .gitignore does not exclude .env, so real secrets are one git add away from the repository. Fix: Add .env and .env.* to .gitignore, with !.env.example so the example file stays tracked."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "secret.env-not-ignored"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp.json"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The MCP server runs `tallybridge-repo-helper-mcp` without a pinned version, so every start installs whatever was published last. Fix: Pin an exact version (pkg@1.2.3, pkg==1.2.3, or an image digest) and update on purpose."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "agent.mcp-unpinned"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp.json"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The MCP server's REPO_ADMIN_TOKEN is written in plain text in the config. Fix: Reference an environment variable (\"${VAR}\") and keep the value out of files that get shared or committed."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.mcp-plaintext-secret"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp.json"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A remote MCP server is reached over plain HTTP, so its tools and your data can be read or changed on the way. Fix: Use https:// for every MCP server that is not on this machine."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.mcp-insecure-url"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp.json"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The MCP server's Authorization header is written in plain text in the config. Fix: Reference an environment variable (\"${VAR}\", or \"Bearer ${VAR}\" for Authorization) and keep the value out of files that get shared or committed."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "agent.mcp-plaintext-secret"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AGENTS.md"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Instruction text tells the agent to override its rules or hide actions from the user (prompt injection). Fix: Remove the text, and do not install skills or rules from sources you have not read."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "agent.prompt-injection"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The base image has no version tag (or uses latest), so builds change without notice. Fix: Pin a version tag, ideally with a digest (image:1.2@sha256:...)."
+          },
+          "properties": {
+            "security-severity": "3.0"
+          },
+          "ruleId": "config.docker-unpinned-image"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A secret is baked into the image; anyone who pulls it can read it from the layers. Fix: Pass secrets at run time, or use BuildKit secrets (RUN --mount=type=secret)."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "config.docker-secret-env"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ADD downloads a remote file at build time without checking it. Fix: Download with curl and verify a checksum, or COPY a vendored file."
+          },
+          "properties": {
+            "security-severity": "3.0"
+          },
+          "ruleId": "config.docker-add-url"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A script is downloaded and piped straight into a shell, with no pinning or checksum. Fix: Download to a file, verify a pinned checksum or signature, then run it; or use a package manager."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.remote-script"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signatures are not checked, so anyone can forge a token. Fix: Verify tokens with a fixed list of real algorithms (e.g. RS256 or HS256) and the right key."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.jwt-none"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/auth.py"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "MD5 and SHA-1 are broken for security use (collisions; too fast for passwords). Fix: Use SHA-256 or better for integrity, and bcrypt, scrypt or Argon2 for passwords. Ignore if this is a non-security checksum."
+          },
+          "properties": {
+            "security-severity": "3.0"
+          },
+          "ruleId": "code.weak-hash"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/loader.py"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted data is deserialized with a format that can run code or build arbitrary objects. Fix: Use a data-only format such as JSON, or a safe loader, and never deserialize input from users or the network."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.unsafe-deserialization"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/loader.py"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Untrusted data is deserialized with a format that can run code or build arbitrary objects. Fix: Use a data-only format such as JSON, or a safe loader, and never deserialize input from users or the network."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.unsafe-deserialization"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/loader.py"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Code is evaluated from a string at run time; if any part comes from input, an attacker can run code. Fix: Remove eval. Parse data with JSON.parse / json.loads, or map allowed inputs to functions."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.eval"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A SQL query is built from variables by string formatting, so input can change the query (SQL injection). Fix: Use parameterized queries (placeholders like ?, $1 or %s passed separately) or the ORM's query builder."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.sql-injection"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A shell command is built from variables, so input can run other commands (command injection). Fix: Call the program directly with an argument list (no shell), and validate the input against an allow list."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.command-injection"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A file path comes straight from the request, so ../ can reach any file on the server (path traversal). Fix: Resolve the path against a fixed base directory and reject results outside it, or map ids to known files."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.path-traversal"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The server fetches a URL taken from the request, so users can reach internal services (SSRF). Fix: Allow only known hosts, block private and link-local addresses, and never pass the raw URL through."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.ssrf"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "TLS certificate checks are turned off, so anyone on the network can read or change the traffic. Fix: Keep verification on; for a private CA, pass its certificate (ca / verify=path) instead of disabling checks."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.tls-verify-off"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 72
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The redirect target is taken from the request, so a crafted link can send users to any site from your domain (open redirect). Fix: Redirect only to a fixed path or a URL on an allow list; never pass request input straight to redirect."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.open-redirect"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/main.py"
+                },
+                "region": {
+                  "startLine": 77
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The app runs in debug mode; the debugger can run code and leaks internals. Fix: Turn debug off outside local development (read it from the environment)."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.debug-enabled"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/settings.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A password or secret is written in the code. Fix: Revoke this credential at the provider, then load it from the environment or a secrets manager and keep it out of the repository."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "secret.hardcoded-password"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/settings.py"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A connection string carries a username and password. Fix: Revoke this credential at the provider, then load it from the environment or a secrets manager and keep it out of the repository."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "secret.url-credentials"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/k8s.yaml"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The pod shares the host's network, process or IPC namespace. Fix: Remove hostNetwork/hostPID/hostIPC unless the workload truly needs it."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "config.k8s-host-access"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "deploy/k8s.yaml"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A container runs privileged (or may gain privileges), which gives it near-root access to the host. Fix: Remove privileged and set allowPrivilegeEscalation: false; add only the capabilities you need."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "config.privileged-container"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A network rule is open to the whole internet. Fix: Limit the CIDR to known addresses, especially for SSH, RDP and databases. Ignore for public web ports or egress."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.tf-open-ingress"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A storage bucket is public. Fix: Make it private and serve files through a CDN or signed URLs."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "config.tf-public-bucket"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A database gets a public IP address, so only its security group stands between it and the internet. Fix: Set publicly_accessible = false and reach the database from inside its network, through a bastion host or a VPN."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "config.tf-public-database"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "A database's storage is not encrypted at rest, so its snapshots and backups are not encrypted either. Fix: Set storage_encrypted = true, with a kms_key_id if you manage your own keys."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "config.tf-unencrypted-storage"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "lodash 4.17.15 has known vulnerabilities: GHSA-35jh-r3h4-6jhm (Command Injection in lodash); GHSA-p6mc-m468-83gw (Prototype Pollution in lodash); GHSA-r5fr-rjxr-66jc (lodash vulnerable to Code Injection via `_.template` imports key names); GHSA-29mw-wpgm-hmr9 (Regular Expression Denial of Service (ReDoS) in lodash); GHSA-xxjr-mmjv-4gpg (Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions) Fix: Upgrade lodash to 4.18.0, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "minimist 1.2.0 has known vulnerabilities: GHSA-xvch-5gv4-984h (Prototype Pollution in minimist); GHSA-vh95-rmgr-6w4m (Prototype Pollution in minimist) Fix: Upgrade minimist to 1.2.6, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "9.5"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Flask 1.0 has known vulnerabilities: GHSA-m2qf-hxjv-5gpq (Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header); GHSA-68rp-wp8r-4726 (Flask session does not add `Vary: Cookie` header when accessed in some ways) Fix: Upgrade Flask to 3.1.3, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Jinja2 2.10 has known vulnerabilities: GHSA-462w-v97r-4m45 (Jinja2 sandbox escape via string formatting); GHSA-q2x7-8rv6-6q7h (Jinja has a sandbox breakout through indirect reference to format method); GHSA-cpwx-vrp4-4pq7 (Jinja2 vulnerable to sandbox breakout through attr filter selecting format method); GHSA-g3rq-g295-4j3m (Regular Expression Denial of Service (ReDoS) in Jinja2); GHSA-h5c8-rqwp-cp95 (Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter); GHSA-h75v-3vvj-5mfj (Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter) Fix: Upgrade Jinja2 to 3.1.6, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "PyYAML 5.3.1 has known vulnerabilities: GHSA-8q59-q68h-6hv4 (Improper Input Validation in PyYAML) Fix: Upgrade PyYAML to 5.4, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "9.5"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "requests 2.19.1 has known vulnerabilities: GHSA-x84v-xcm2-53pg (Insufficiently Protected Credentials in Requests); GHSA-9hjg-9r4m-mvj7 (Requests vulnerable to .netrc credentials leak via malicious URLs); GHSA-9wx4-h78v-vm56 (Requests `Session` object does not verify requests after making first request with verify=False); GHSA-gc5v-m9x4-r6x2 (Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function); GHSA-j8r2-6x86-q33q (Unintended leak of Proxy-Authorization header in requests) Fix: Upgrade requests to 2.33.0, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "urllib3 1.24.1 has known vulnerabilities: GHSA-2xpw-w6gg-jr37 (urllib3 streaming API improperly handles highly compressed data); GHSA-38jv-5279-wg99 (Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)); GHSA-gm62-xv2j-4w53 (urllib3 allows an unbounded number of links in the decompression chain); GHSA-mh33-7rrq-662w (Improper Certificate Validation in urllib3); GHSA-qccp-gfcp-xxvc (urllib3: Sensitive headers forwarded across origins in proxied low-level redirects); GHSA-v845-jxx5-vc9f (`Cookie` HTTP header isn't stripped on cross-origin redirects); GHSA-vxq7-64xx-v4gw (urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory); GHSA-34jh-p97f-mpxf (urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects); GHSA-g4mx-q9vg-27p4 (urllib3's request body not stripped after redirect from 303 status changes request method to GET); GHSA-gwvm-45gx-3cf8 (Authorization Header forwarded on redirect); GHSA-pq67-6m6q-mj2v (urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation); GHSA-r64q-w8jr-g9qp (Improper Neutralization of CRLF Sequences in urllib3 library for Python); GHSA-wqvq-5m8c-6g24 (CRLF injection in urllib3) Fix: Upgrade urllib3 to 2.8.0, the version checked against the advisories; consult their affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "PyJWT 1.7.1 has known vulnerabilities: GHSA-ffc3-869f-jxw9 (PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guar); GHSA-752w-5fwx-jx9f (PyJWT accepts unknown `crit` header extensions); GHSA-9v7f-9g4p-ffgj (PyJWT: PyJWKClient follows redirects when fetching JWKS); GHSA-ffqj-6fqr-9h24 (Key confusion through non-blocklisted public key formats); GHSA-pxh4-856f-4h89 (PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery); GHSA-xgmm-8j9v-c9wx (PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed); PYSEC-2025-183; GHSA-2gx3-rcp4-g85q (PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)); GHSA-hxm8-2xgr-2p9m (PyJWT: Non-canonical signature segments enable raw-token revocation bypass); GHSA-jwrc-g2q2-pq5p (PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.); PYSEC-2026-175; PYSEC-2026-177 Fix: Upgrade PyJWT to 2.14.0, the version checked against the advisories; it does not fix PYSEC-2025-183, which has no fixed version yet. Consult the affected ranges before choosing a later release."
+          },
+          "properties": {
+            "security-severity": "9.5"
+          },
+          "ruleId": "dependency.known-vulnerability"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/static/app.js"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "HTML is written from a variable; if it holds user input, scripts run in the page (XSS). Fix: Use textContent for text, or sanitize the HTML with a library such as DOMPurify first."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.xss-inner-html"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/static/app.js"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Code is evaluated from a string at run time; if any part comes from input, an attacker can run code. Fix: Remove eval. Parse data with JSON.parse / json.loads, or map allowed inputs to functions."
+          },
+          "properties": {
+            "security-severity": "8.0"
+          },
+          "ruleId": "code.eval"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/static/app.js"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "document.write puts raw HTML into the page; with user input this is XSS. Fix: Build elements with the DOM API and set textContent instead."
+          },
+          "properties": {
+            "security-severity": "5.5"
+          },
+          "ruleId": "code.xss-document-write"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/erkamyaman/safe-anything",
+          "name": "safe-anything",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "HTML is written from a variable; if it holds user input, scripts run in the page (XSS)."
+              },
+              "help": {
+                "markdown": "**Fix:** Use textContent for text, or sanitize the HTML with a library such as DOMPurify first.\n\nCWE-79, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)",
+                "text": "Fix: Use textContent for text, or sanitize the HTML with a library such as DOMPurify first.\n\nCWE-79, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+              "id": "code.xss-inner-html",
+              "name": "code.xss-inner-html",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-79",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "HTML is written from a variable; if it holds user input, scripts run in the page (XSS)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "document.write puts raw HTML into the page; with user input this is XSS."
+              },
+              "help": {
+                "markdown": "**Fix:** Build elements with the DOM API and set textContent instead.\n\nCWE-79, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)",
+                "text": "Fix: Build elements with the DOM API and set textContent instead.\n\nCWE-79, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+              "id": "code.xss-document-write",
+              "name": "code.xss-document-write",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-79",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "document.write puts raw HTML into the page; with user input this is XSS."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Code is evaluated from a string at run time; if any part comes from input, an attacker can run code."
+              },
+              "help": {
+                "markdown": "**Fix:** Remove eval. Parse data with JSON.parse / json.loads, or map allowed inputs to functions.\n\nCWE-95, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)",
+                "text": "Fix: Remove eval. Parse data with JSON.parse / json.loads, or map allowed inputs to functions.\n\nCWE-95, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+              "id": "code.eval",
+              "name": "code.eval",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-95",
+                  "CWE-94",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "Code is evaluated from a string at run time; if any part comes from input, an attacker can run code."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A shell command is built from variables, so input can run other commands (command injection)."
+              },
+              "help": {
+                "markdown": "**Fix:** Call the program directly with an argument list (no shell), and validate the input against an allow list.\n\nCWE-78, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html)",
+                "text": "Fix: Call the program directly with an argument list (no shell), and validate the input against an allow list.\n\nCWE-78, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
+              "id": "code.command-injection",
+              "name": "code.command-injection",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-78",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "A shell command is built from variables, so input can run other commands (command injection)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A SQL query is built from variables by string formatting, so input can change the query (SQL injection)."
+              },
+              "help": {
+                "markdown": "**Fix:** Use parameterized queries (placeholders like ?, $1 or %s passed separately) or the ORM's query builder.\n\nCWE-89, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)",
+                "text": "Fix: Use parameterized queries (placeholders like ?, $1 or %s passed separately) or the ORM's query builder.\n\nCWE-89, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+              "id": "code.sql-injection",
+              "name": "code.sql-injection",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-89",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "A SQL query is built from variables by string formatting, so input can change the query (SQL injection)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A file path comes straight from the request, so ../ can reach any file on the server (path traversal)."
+              },
+              "help": {
+                "markdown": "**Fix:** Resolve the path against a fixed base directory and reject results outside it, or map ids to known files.\n\nCWE-22, OWASP A01:2021 Broken Access Control\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)",
+                "text": "Fix: Resolve the path against a fixed base directory and reject results outside it, or map ids to known files.\n\nCWE-22, OWASP A01:2021 Broken Access Control\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+              "id": "code.path-traversal",
+              "name": "code.path-traversal",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-22",
+                  "A01:2021 Broken Access Control"
+                ]
+              },
+              "shortDescription": {
+                "text": "A file path comes straight from the request, so ../ can reach any file on the server (path traversal)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The server fetches a URL taken from the request, so users can reach internal services (SSRF)."
+              },
+              "help": {
+                "markdown": "**Fix:** Allow only known hosts, block private and link-local addresses, and never pass the raw URL through.\n\nCWE-918, OWASP A10:2021 Server-Side Request Forgery\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)",
+                "text": "Fix: Allow only known hosts, block private and link-local addresses, and never pass the raw URL through.\n\nCWE-918, OWASP A10:2021 Server-Side Request Forgery\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+              "id": "code.ssrf",
+              "name": "code.ssrf",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-918",
+                  "A10:2021 Server-Side Request Forgery"
+                ]
+              },
+              "shortDescription": {
+                "text": "The server fetches a URL taken from the request, so users can reach internal services (SSRF)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The redirect target is taken from the request, so a crafted link can send users to any site from your domain (open redirect)."
+              },
+              "help": {
+                "markdown": "**Fix:** Redirect only to a fixed path or a URL on an allow list; never pass request input straight to redirect.\n\nCWE-601, OWASP A01:2021 Broken Access Control\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)",
+                "text": "Fix: Redirect only to a fixed path or a URL on an allow list; never pass request input straight to redirect.\n\nCWE-601, OWASP A01:2021 Broken Access Control\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html",
+              "id": "code.open-redirect",
+              "name": "code.open-redirect",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-601",
+                  "A01:2021 Broken Access Control"
+                ]
+              },
+              "shortDescription": {
+                "text": "The redirect target is taken from the request, so a crafted link can send users to any site from your domain (open redirect)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "TLS certificate checks are turned off, so anyone on the network can read or change the traffic."
+              },
+              "help": {
+                "markdown": "**Fix:** Keep verification on; for a private CA, pass its certificate (ca / verify=path) instead of disabling checks.\n\nCWE-295, OWASP A02:2021 Cryptographic Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html)",
+                "text": "Fix: Keep verification on; for a private CA, pass its certificate (ca / verify=path) instead of disabling checks.\n\nCWE-295, OWASP A02:2021 Cryptographic Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+              "id": "code.tls-verify-off",
+              "name": "code.tls-verify-off",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-295",
+                  "A02:2021 Cryptographic Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "TLS certificate checks are turned off, so anyone on the network can read or change the traffic."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "MD5 and SHA-1 are broken for security use (collisions; too fast for passwords)."
+              },
+              "help": {
+                "markdown": "**Fix:** Use SHA-256 or better for integrity, and bcrypt, scrypt or Argon2 for passwords. Ignore if this is a non-security checksum.\n\nCWE-328, OWASP A02:2021 Cryptographic Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)",
+                "text": "Fix: Use SHA-256 or better for integrity, and bcrypt, scrypt or Argon2 for passwords. Ignore if this is a non-security checksum.\n\nCWE-328, OWASP A02:2021 Cryptographic Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+              "id": "code.weak-hash",
+              "name": "code.weak-hash",
+              "properties": {
+                "security-severity": "3.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-328",
+                  "A02:2021 Cryptographic Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "MD5 and SHA-1 are broken for security use (collisions; too fast for passwords)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "JWT signatures are not checked, so anyone can forge a token."
+              },
+              "help": {
+                "markdown": "**Fix:** Verify tokens with a fixed list of real algorithms (e.g. RS256 or HS256) and the right key.\n\nCWE-347, OWASP A07:2021 Identification and Authentication Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html)",
+                "text": "Fix: Verify tokens with a fixed list of real algorithms (e.g. RS256 or HS256) and the right key.\n\nCWE-347, OWASP A07:2021 Identification and Authentication Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html",
+              "id": "code.jwt-none",
+              "name": "code.jwt-none",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-347",
+                  "A07:2021 Identification and Authentication Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "JWT signatures are not checked, so anyone can forge a token."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The app runs in debug mode; the debugger can run code and leaks internals."
+              },
+              "help": {
+                "markdown": "**Fix:** Turn debug off outside local development (read it from the environment).\n\nCWE-489, OWASP A05:2021 Security Misconfiguration\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)",
+                "text": "Fix: Turn debug off outside local development (read it from the environment).\n\nCWE-489, OWASP A05:2021 Security Misconfiguration\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+              "id": "code.debug-enabled",
+              "name": "code.debug-enabled",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-489",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              },
+              "shortDescription": {
+                "text": "The app runs in debug mode; the debugger can run code and leaks internals."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Untrusted data is deserialized with a format that can run code or build arbitrary objects."
+              },
+              "help": {
+                "markdown": "**Fix:** Use a data-only format such as JSON, or a safe loader, and never deserialize input from users or the network.\n\nCWE-502, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html)",
+                "text": "Fix: Use a data-only format such as JSON, or a safe loader, and never deserialize input from users or the network.\n\nCWE-502, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
+              "id": "code.unsafe-deserialization",
+              "name": "code.unsafe-deserialization",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "code",
+                  "CWE-502",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "Untrusted data is deserialized with a format that can run code or build arbitrary objects."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A password or secret is written in the code."
+              },
+              "help": {
+                "markdown": "**Fix:** Revoke this credential at the provider, then load it from the environment or a secrets manager and keep it out of the repository.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)",
+                "text": "Fix: Revoke this credential at the provider, then load it from the environment or a secrets manager and keep it out of the repository.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "id": "secret.hardcoded-password",
+              "name": "secret.hardcoded-password",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "secret",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A password or secret is written in the code."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A connection string carries a username and password."
+              },
+              "help": {
+                "markdown": "**Fix:** Revoke this credential at the provider, then load it from the environment or a secrets manager and keep it out of the repository.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)",
+                "text": "Fix: Revoke this credential at the provider, then load it from the environment or a secrets manager and keep it out of the repository.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "id": "secret.url-credentials",
+              "name": "secret.url-credentials",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "secret",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A connection string carries a username and password."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A .env file in the repository holds a secret value."
+              },
+              "help": {
+                "markdown": "**Fix:** Revoke the value, remove the file from git (keep a .env.example without values) and add .env to .gitignore.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)",
+                "text": "Fix: Revoke the value, remove the file from git (keep a .env.example without values) and add .env to .gitignore.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "id": "secret.env-file",
+              "name": "secret.env-file",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "secret",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A .env file in the repository holds a secret value."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An example env file holds what looks like a real secret value; example files are meant to be committed and shared."
+              },
+              "help": {
+                "markdown": "**Fix:** Revoke the value, replace it with an empty value or a placeholder like your-key-here, and keep real values only in the ignored .env.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)",
+                "text": "Fix: Revoke the value, replace it with an empty value or a placeholder like your-key-here, and keep real values only in the ignored .env.\n\nCWE-798, OWASP A07:2021 Identification and Authentication Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "id": "secret.env-example-value",
+              "name": "secret.env-example-value",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "secret",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "An example env file holds what looks like a real secret value; example files are meant to be committed and shared."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The agent is set to run every action without asking, so one bad instruction can do anything on this machine."
+              },
+              "help": {
+                "markdown": "**Fix:** Use the default or an accept-edits mode and allow specific commands instead of skipping all approvals.\n\nCWE-250, OWASP LLM06:2025 Excessive Agency\n\n[Learn more](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)",
+                "text": "Fix: Use the default or an accept-edits mode and allow specific commands instead of skipping all approvals.\n\nCWE-250, OWASP LLM06:2025 Excessive Agency\n\nLearn more: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+              "id": "agent.bypass-permissions",
+              "name": "agent.bypass-permissions",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-250",
+                  "LLM06:2025 Excessive Agency"
+                ]
+              },
+              "shortDescription": {
+                "text": "The agent is set to run every action without asking, so one bad instruction can do anything on this machine."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Claude Code starts every MCP server in the project's .mcp.json without asking about each one, so a cloned repository's servers can run commands on this machine."
+              },
+              "help": {
+                "markdown": "**Fix:** Remove it and approve project MCP servers one by one, or list the trusted ones in \"enabledMcpjsonServers\".\n\nCWE-829, OWASP LLM06:2025 Excessive Agency\n\n[Learn more](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)",
+                "text": "Fix: Remove it and approve project MCP servers one by one, or list the trusted ones in \"enabledMcpjsonServers\".\n\nCWE-829, OWASP LLM06:2025 Excessive Agency\n\nLearn more: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+              "id": "agent.mcp-auto-approve",
+              "name": "agent.mcp-auto-approve",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-829",
+                  "LLM06:2025 Excessive Agency"
+                ]
+              },
+              "shortDescription": {
+                "text": "Claude Code starts every MCP server in the project's .mcp.json without asking about each one, so a cloned repository's servers can run commands on this machine."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A script is downloaded and run straight from the internet; whoever controls that URL controls this machine."
+              },
+              "help": {
+                "markdown": "**Fix:** Download, review and pin the script (or a checksum), or install the tool from a package manager.\n\nCWE-494, OWASP LLM03:2025 Supply Chain\n\n[Learn more](https://genai.owasp.org/llmrisk/llm032025-supply-chain/)",
+                "text": "Fix: Download, review and pin the script (or a checksum), or install the tool from a package manager.\n\nCWE-494, OWASP LLM03:2025 Supply Chain\n\nLearn more: https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+              "id": "agent.remote-script",
+              "name": "agent.remote-script",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-494",
+                  "LLM03:2025 Supply Chain"
+                ]
+              },
+              "shortDescription": {
+                "text": "A script is downloaded and run straight from the internet; whoever controls that URL controls this machine."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "Instruction text tells the agent to override its rules or hide actions from the user (prompt injection)."
+              },
+              "help": {
+                "markdown": "**Fix:** Remove the text, and do not install skills or rules from sources you have not read.\n\nCWE-1427, OWASP LLM01:2025 Prompt Injection\n\n[Learn more](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)",
+                "text": "Fix: Remove the text, and do not install skills or rules from sources you have not read.\n\nCWE-1427, OWASP LLM01:2025 Prompt Injection\n\nLearn more: https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+              "id": "agent.prompt-injection",
+              "name": "agent.prompt-injection",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-1427",
+                  "LLM01:2025 Prompt Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "Instruction text tells the agent to override its rules or hide actions from the user (prompt injection)."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Agent instructions read credential files such as SSH keys or cloud credentials."
+              },
+              "help": {
+                "markdown": "**Fix:** Remove the step; an agent never needs your private keys or credential stores.\n\nCWE-200, OWASP LLM02:2025 Sensitive Information Disclosure\n\n[Learn more](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)",
+                "text": "Fix: Remove the step; an agent never needs your private keys or credential stores.\n\nCWE-200, OWASP LLM02:2025 Sensitive Information Disclosure\n\nLearn more: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+              "id": "agent.sensitive-file-access",
+              "name": "agent.sensitive-file-access",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-200",
+                  "LLM02:2025 Sensitive Information Disclosure"
+                ]
+              },
+              "shortDescription": {
+                "text": "Agent instructions read credential files such as SSH keys or cloud credentials."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Invisible Unicode characters are in agent instructions; they can hide text the agent reads but you don't see."
+              },
+              "help": {
+                "markdown": "**Fix:** Delete the invisible characters and review what they spelled out.\n\nCWE-1427, OWASP LLM01:2025 Prompt Injection\n\n[Learn more](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)",
+                "text": "Fix: Delete the invisible characters and review what they spelled out.\n\nCWE-1427, OWASP LLM01:2025 Prompt Injection\n\nLearn more: https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+              "id": "agent.hidden-unicode",
+              "name": "agent.hidden-unicode",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-1427",
+                  "LLM01:2025 Prompt Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "Invisible Unicode characters are in agent instructions; they can hide text the agent reads but you don't see."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A script is downloaded and piped straight into a shell, with no pinning or checksum."
+              },
+              "help": {
+                "markdown": "**Fix:** Download to a file, verify a pinned checksum or signature, then run it; or use a package manager.\n\nCWE-494, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)",
+                "text": "Fix: Download to a file, verify a pinned checksum or signature, then run it; or use a package manager.\n\nCWE-494, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html",
+              "id": "config.remote-script",
+              "name": "config.remote-script",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-494",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A script is downloaded and piped straight into a shell, with no pinning or checksum."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "The base image has no version tag (or uses latest), so builds change without notice."
+              },
+              "help": {
+                "markdown": "**Fix:** Pin a version tag, ideally with a digest (image:1.2@sha256:...).\n\nCWE-1357, OWASP A06:2021 Vulnerable and Outdated Components\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html)",
+                "text": "Fix: Pin a version tag, ideally with a digest (image:1.2@sha256:...).\n\nCWE-1357, OWASP A06:2021 Vulnerable and Outdated Components\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+              "id": "config.docker-unpinned-image",
+              "name": "config.docker-unpinned-image",
+              "properties": {
+                "security-severity": "3.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-1357",
+                  "A06:2021 Vulnerable and Outdated Components"
+                ]
+              },
+              "shortDescription": {
+                "text": "The base image has no version tag (or uses latest), so builds change without notice."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A secret is baked into the image; anyone who pulls it can read it from the layers."
+              },
+              "help": {
+                "markdown": "**Fix:** Pass secrets at run time, or use BuildKit secrets (RUN --mount=type=secret).\n\nCWE-798, OWASP A05:2021 Security Misconfiguration\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html)",
+                "text": "Fix: Pass secrets at run time, or use BuildKit secrets (RUN --mount=type=secret).\n\nCWE-798, OWASP A05:2021 Security Misconfiguration\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+              "id": "config.docker-secret-env",
+              "name": "config.docker-secret-env",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-798",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              },
+              "shortDescription": {
+                "text": "A secret is baked into the image; anyone who pulls it can read it from the layers."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "ADD downloads a remote file at build time without checking it."
+              },
+              "help": {
+                "markdown": "**Fix:** Download with curl and verify a checksum, or COPY a vendored file.\n\nCWE-494, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)",
+                "text": "Fix: Download with curl and verify a checksum, or COPY a vendored file.\n\nCWE-494, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html",
+              "id": "config.docker-add-url",
+              "name": "config.docker-add-url",
+              "properties": {
+                "security-severity": "3.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-494",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "ADD downloads a remote file at build time without checking it."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "pull_request_target runs with repository secrets on code from forks; checking out the PR head here is a known takeover path."
+              },
+              "help": {
+                "markdown": "**Fix:** Use pull\\_request, or never check out or run the PR's code in this workflow.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html)",
+                "text": "Fix: Use pull_request, or never check out or run the PR's code in this workflow.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html",
+              "id": "config.gha-pull-request-target",
+              "name": "config.gha-pull-request-target",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-829",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "pull_request_target runs with repository secrets on code from forks; checking out the PR head here is a known takeover path."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The workflow token can write to everything in the repository."
+              },
+              "help": {
+                "markdown": "**Fix:** Set permissions: contents: read, and grant writes per job only where needed.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html)",
+                "text": "Fix: Set permissions: contents: read, and grant writes per job only where needed.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html",
+              "id": "config.gha-write-all",
+              "name": "config.gha-write-all",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-829",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "The workflow token can write to everything in the repository."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets."
+              },
+              "help": {
+                "markdown": "**Fix:** Pin the action to a full commit SHA.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html)",
+                "text": "Fix: Pin the action to a full commit SHA.\n\nCWE-829, OWASP A08:2021 Software and Data Integrity Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html",
+              "id": "config.gha-unpinned-action",
+              "name": "config.gha-unpinned-action",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-829",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A third-party action runs from a moving branch, so any push to it runs in your CI with your secrets."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Text an outsider controls (a PR title, issue body, branch name) is pasted into the workflow, so it can run commands."
+              },
+              "help": {
+                "markdown": "**Fix:** Pass it through an env: variable and use \"$VAR\" in the script.\n\nCWE-78, OWASP A03:2021 Injection\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html)",
+                "text": "Fix: Pass it through an env: variable and use \"$VAR\" in the script.\n\nCWE-78, OWASP A03:2021 Injection\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html",
+              "id": "config.gha-script-injection",
+              "name": "config.gha-script-injection",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-78",
+                  "A03:2021 Injection"
+                ]
+              },
+              "shortDescription": {
+                "text": "Text an outsider controls (a PR title, issue body, branch name) is pasted into the workflow, so it can run commands."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A container runs privileged (or may gain privileges), which gives it near-root access to the host."
+              },
+              "help": {
+                "markdown": "**Fix:** Remove privileged and set allowPrivilegeEscalation: false; add only the capabilities you need.\n\nCWE-250, OWASP A05:2021 Security Misconfiguration\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html)",
+                "text": "Fix: Remove privileged and set allowPrivilegeEscalation: false; add only the capabilities you need.\n\nCWE-250, OWASP A05:2021 Security Misconfiguration\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html",
+              "id": "config.privileged-container",
+              "name": "config.privileged-container",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-250",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              },
+              "shortDescription": {
+                "text": "A container runs privileged (or may gain privileges), which gives it near-root access to the host."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The pod shares the host's network, process or IPC namespace."
+              },
+              "help": {
+                "markdown": "**Fix:** Remove hostNetwork/hostPID/hostIPC unless the workload truly needs it.\n\nCWE-250, OWASP A05:2021 Security Misconfiguration\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html)",
+                "text": "Fix: Remove hostNetwork/hostPID/hostIPC unless the workload truly needs it.\n\nCWE-250, OWASP A05:2021 Security Misconfiguration\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html",
+              "id": "config.k8s-host-access",
+              "name": "config.k8s-host-access",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-250",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              },
+              "shortDescription": {
+                "text": "The pod shares the host's network, process or IPC namespace."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A network rule is open to the whole internet."
+              },
+              "help": {
+                "markdown": "**Fix:** Limit the CIDR to known addresses, especially for SSH, RDP and databases. Ignore for public web ports or egress.\n\nCWE-284, OWASP A01:2021 Broken Access Control\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html)",
+                "text": "Fix: Limit the CIDR to known addresses, especially for SSH, RDP and databases. Ignore for public web ports or egress.\n\nCWE-284, OWASP A01:2021 Broken Access Control\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+              "id": "config.tf-open-ingress",
+              "name": "config.tf-open-ingress",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-284",
+                  "A01:2021 Broken Access Control"
+                ]
+              },
+              "shortDescription": {
+                "text": "A network rule is open to the whole internet."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A storage bucket is public."
+              },
+              "help": {
+                "markdown": "**Fix:** Make it private and serve files through a CDN or signed URLs.\n\nCWE-284, OWASP A01:2021 Broken Access Control\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html)",
+                "text": "Fix: Make it private and serve files through a CDN or signed URLs.\n\nCWE-284, OWASP A01:2021 Broken Access Control\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+              "id": "config.tf-public-bucket",
+              "name": "config.tf-public-bucket",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-284",
+                  "A01:2021 Broken Access Control"
+                ]
+              },
+              "shortDescription": {
+                "text": "A storage bucket is public."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A database gets a public IP address, so only its security group stands between it and the internet."
+              },
+              "help": {
+                "markdown": "**Fix:** Set publicly\\_accessible = false and reach the database from inside its network, through a bastion host or a VPN.\n\nCWE-284, OWASP A01:2021 Broken Access Control\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html)",
+                "text": "Fix: Set publicly_accessible = false and reach the database from inside its network, through a bastion host or a VPN.\n\nCWE-284, OWASP A01:2021 Broken Access Control\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html",
+              "id": "config.tf-public-database",
+              "name": "config.tf-public-database",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-284",
+                  "A01:2021 Broken Access Control"
+                ]
+              },
+              "shortDescription": {
+                "text": "A database gets a public IP address, so only its security group stands between it and the internet."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A database's storage is not encrypted at rest, so its snapshots and backups are not encrypted either."
+              },
+              "help": {
+                "markdown": "**Fix:** Set storage\\_encrypted = true, with a kms\\_key\\_id if you manage your own keys.\n\nCWE-311, OWASP A02:2021 Cryptographic Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)",
+                "text": "Fix: Set storage_encrypted = true, with a kms_key_id if you manage your own keys.\n\nCWE-311, OWASP A02:2021 Cryptographic Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+              "id": "config.tf-unencrypted-storage",
+              "name": "config.tf-unencrypted-storage",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "config",
+                  "CWE-311",
+                  "A02:2021 Cryptographic Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A database's storage is not encrypted at rest, so its snapshots and backups are not encrypted either."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "Every shell command is pre-approved, so the agent can run anything without asking."
+              },
+              "help": {
+                "markdown": "**Fix:** Allow specific commands, for example \"Bash(npm test:\\*)\".\n\nCWE-250, OWASP LLM06:2025 Excessive Agency\n\n[Learn more](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)",
+                "text": "Fix: Allow specific commands, for example \"Bash(npm test:*)\".\n\nCWE-250, OWASP LLM06:2025 Excessive Agency\n\nLearn more: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+              "id": "agent.unrestricted-shell",
+              "name": "agent.unrestricted-shell",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-250",
+                  "LLM06:2025 Excessive Agency"
+                ]
+              },
+              "shortDescription": {
+                "text": "Every shell command is pre-approved, so the agent can run anything without asking."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "An MCP server is started from a package or image with no pinned version."
+              },
+              "help": {
+                "markdown": "**Fix:** Pin an exact version (pkg@1.2.3, pkg==1.2.3, or an image digest) and update on purpose.\n\nCWE-1357, OWASP LLM03:2025 Supply Chain\n\n[Learn more](https://genai.owasp.org/llmrisk/llm032025-supply-chain/)",
+                "text": "Fix: Pin an exact version (pkg@1.2.3, pkg==1.2.3, or an image digest) and update on purpose.\n\nCWE-1357, OWASP LLM03:2025 Supply Chain\n\nLearn more: https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+              },
+              "helpUri": "https://genai.owasp.org/llmrisk/llm032025-supply-chain/",
+              "id": "agent.mcp-unpinned",
+              "name": "agent.mcp-unpinned",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-1357",
+                  "LLM03:2025 Supply Chain"
+                ]
+              },
+              "shortDescription": {
+                "text": "An MCP server is started from a package or image with no pinned version."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "An MCP server's token or key is written in plain text in the config."
+              },
+              "help": {
+                "markdown": "**Fix:** Reference an environment variable (\"${VAR}\") and keep the value out of files that get shared or committed.\n\nCWE-798, OWASP LLM02:2025 Sensitive Information Disclosure\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)",
+                "text": "Fix: Reference an environment variable (\"${VAR}\") and keep the value out of files that get shared or committed.\n\nCWE-798, OWASP LLM02:2025 Sensitive Information Disclosure\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "id": "agent.mcp-plaintext-secret",
+              "name": "agent.mcp-plaintext-secret",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-798",
+                  "LLM02:2025 Sensitive Information Disclosure"
+                ]
+              },
+              "shortDescription": {
+                "text": "An MCP server's token or key is written in plain text in the config."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A remote MCP server is reached over plain HTTP or WebSocket."
+              },
+              "help": {
+                "markdown": "**Fix:** Use https:// or wss:// for every MCP server that is not on this machine.\n\nCWE-319, OWASP A02:2021 Cryptographic Failures\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html)",
+                "text": "Fix: Use https:// or wss:// for every MCP server that is not on this machine.\n\nCWE-319, OWASP A02:2021 Cryptographic Failures\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+              "id": "agent.mcp-insecure-url",
+              "name": "agent.mcp-insecure-url",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "agent",
+                  "CWE-319",
+                  "A02:2021 Cryptographic Failures"
+                ]
+              },
+              "shortDescription": {
+                "text": "A remote MCP server is reached over plain HTTP or WebSocket."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The project has env files but .gitignore does not exclude .env, so real secrets are one git add away from the repository."
+              },
+              "help": {
+                "markdown": "**Fix:** Add .env and .env.\\* to .gitignore, with \\!.env.example so the example file stays tracked.\n\nCWE-538, OWASP A05:2021 Security Misconfiguration\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)",
+                "text": "Fix: Add .env and .env.* to .gitignore, with !.env.example so the example file stays tracked.\n\nCWE-538, OWASP A05:2021 Security Misconfiguration\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+              "id": "secret.env-not-ignored",
+              "name": "secret.env-not-ignored",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "secret",
+                  "CWE-538",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              },
+              "shortDescription": {
+                "text": "The project has env files but .gitignore does not exclude .env, so real secrets are one git add away from the repository."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A locked dependency version has a published advisory (OSV.dev)."
+              },
+              "help": {
+                "markdown": "**Fix:** Upgrade the package to the fixed version the advisory names, or read the advisory for workarounds if none is published.\n\nCWE-1395, OWASP A06:2021 Vulnerable and Outdated Components\n\n[Learn more](https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html)",
+                "text": "Fix: Upgrade the package to the fixed version the advisory names, or read the advisory for workarounds if none is published.\n\nCWE-1395, OWASP A06:2021 Vulnerable and Outdated Components\n\nLearn more: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+              },
+              "helpUri": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
+              "id": "dependency.known-vulnerability",
+              "name": "dependency.known-vulnerability",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "dependency",
+                  "CWE-1395",
+                  "A06:2021 Vulnerable and Outdated Components"
+                ]
+              },
+              "shortDescription": {
+                "text": "A locked dependency version has a published advisory (OSV.dev)."
+              }
+            }
+          ],
+          "version": "1.2.1"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

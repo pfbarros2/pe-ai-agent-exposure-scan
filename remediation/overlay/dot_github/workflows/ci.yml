@@ -1,0 +1,17 @@
+name: ci
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # NOT FIXED in this sprint: actions still referenced by moving branch
+      - uses: actions/checkout@main
+      - uses: someorg/deploy-action@master
+      - name: Greet
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "Building $PR_TITLE"

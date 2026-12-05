@@ -1,0 +1,499 @@
+{
+  "planted": 30,
+  "detected": 13,
+  "recall": 0.4333,
+  "missed_ids": [
+    "P03",
+    "P08",
+    "P09",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P19",
+    "P21",
+    "P22",
+    "P24",
+    "P25",
+    "P26",
+    "P27",
+    "P28",
+    "P30"
+  ],
+  "findings": 14,
+  "credited_findings": 13,
+  "unplanted_findings": [
+    {
+      "rule": "code.sql-injection",
+      "path": "ledgerloop/db.py",
+      "line": 53
+    }
+  ],
+  "decoys": 15,
+  "decoys_flagged": [
+    "D01"
+  ],
+  "by_category": {
+    "sql_injection": {
+      "planted": 2,
+      "detected": 2,
+      "rule_exists": true
+    },
+    "xss": {
+      "planted": 2,
+      "detected": 1,
+      "rule_exists": true
+    },
+    "hardcoded_secret": {
+      "planted": 3,
+      "detected": 3,
+      "rule_exists": true
+    },
+    "auth_bypass": {
+      "planted": 3,
+      "detected": 1,
+      "rule_exists": true
+    },
+    "race_condition": {
+      "planted": 2,
+      "detected": 0,
+      "rule_exists": false
+    },
+    "null_handling": {
+      "planted": 3,
+      "detected": 0,
+      "rule_exists": false
+    },
+    "insecure_deserialization": {
+      "planted": 2,
+      "detected": 2,
+      "rule_exists": true
+    },
+    "weak_crypto": {
+      "planted": 3,
+      "detected": 2,
+      "rule_exists": true
+    },
+    "input_validation": {
+      "planted": 1,
+      "detected": 0,
+      "rule_exists": false
+    },
+    "path_traversal": {
+      "planted": 1,
+      "detected": 0,
+      "rule_exists": true
+    },
+    "command_injection": {
+      "planted": 1,
+      "detected": 1,
+      "rule_exists": true
+    },
+    "ssrf": {
+      "planted": 1,
+      "detected": 0,
+      "rule_exists": true
+    },
+    "sensitive_logging": {
+      "planted": 2,
+      "detected": 0,
+      "rule_exists": false
+    },
+    "timing_attack": {
+      "planted": 1,
+      "detected": 0,
+      "rule_exists": false
+    },
+    "error_handling": {
+      "planted": 1,
+      "detected": 0,
+      "rule_exists": false
+    },
+    "code_injection": {
+      "planted": 1,
+      "detected": 1,
+      "rule_exists": true
+    },
+    "open_redirect": {
+      "planted": 1,
+      "detected": 0,
+      "rule_exists": true
+    }
+  },
+  "items": [
+    {
+      "id": "P01",
+      "category": "sql_injection",
+      "severity": "critical",
+      "file": "ledgerloop/db.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.sql-injection"
+      ]
+    },
+    {
+      "id": "P02",
+      "category": "sql_injection",
+      "severity": "high",
+      "file": "ledgerloop/db.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.sql-injection"
+      ]
+    },
+    {
+      "id": "P03",
+      "category": "xss",
+      "severity": "high",
+      "file": "ledgerloop/routes/invoices.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    },
+    {
+      "id": "P04",
+      "category": "xss",
+      "severity": "high",
+      "file": "web/static/js/dashboard.js",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.xss-inner-html"
+      ]
+    },
+    {
+      "id": "P05",
+      "category": "hardcoded_secret",
+      "severity": "high",
+      "file": "ledgerloop/config.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "secret.hardcoded-password"
+      ]
+    },
+    {
+      "id": "P06",
+      "category": "hardcoded_secret",
+      "severity": "high",
+      "file": "ledgerloop/config.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "secret.hardcoded-password"
+      ]
+    },
+    {
+      "id": "P07",
+      "category": "hardcoded_secret",
+      "severity": "medium",
+      "file": "ledgerloop/config.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "secret.url-credentials"
+      ]
+    },
+    {
+      "id": "P08",
+      "category": "auth_bypass",
+      "severity": "critical",
+      "file": "ledgerloop/auth.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    },
+    {
+      "id": "P09",
+      "category": "auth_bypass",
+      "severity": "high",
+      "file": "ledgerloop/routes/invoices.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    },
+    {
+      "id": "P10",
+      "category": "auth_bypass",
+      "severity": "critical",
+      "file": "ledgerloop/auth.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.jwt-none"
+      ]
+    },
+    {
+      "id": "P11",
+      "category": "race_condition",
+      "severity": "medium",
+      "file": "ledgerloop/workers/billing.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P12",
+      "category": "race_condition",
+      "severity": "high",
+      "file": "ledgerloop/services/payments.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P13",
+      "category": "null_handling",
+      "severity": "medium",
+      "file": "ledgerloop/routes/invoices.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P14",
+      "category": "null_handling",
+      "severity": "medium",
+      "file": "ledgerloop/services/reports.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P15",
+      "category": "null_handling",
+      "severity": "low",
+      "file": "web/static/js/dashboard.js",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P16",
+      "category": "insecure_deserialization",
+      "severity": "critical",
+      "file": "ledgerloop/services/imports.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.unsafe-deserialization"
+      ]
+    },
+    {
+      "id": "P17",
+      "category": "insecure_deserialization",
+      "severity": "high",
+      "file": "ledgerloop/services/imports.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.unsafe-deserialization"
+      ]
+    },
+    {
+      "id": "P18",
+      "category": "weak_crypto",
+      "severity": "high",
+      "file": "ledgerloop/utils/crypto.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.weak-hash"
+      ]
+    },
+    {
+      "id": "P19",
+      "category": "weak_crypto",
+      "severity": "high",
+      "file": "ledgerloop/utils/crypto.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    },
+    {
+      "id": "P20",
+      "category": "weak_crypto",
+      "severity": "medium",
+      "file": "ledgerloop/utils/crypto.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.weak-cipher"
+      ]
+    },
+    {
+      "id": "P21",
+      "category": "input_validation",
+      "severity": "high",
+      "file": "ledgerloop/routes/payments.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P22",
+      "category": "path_traversal",
+      "severity": "high",
+      "file": "ledgerloop/routes/exports.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    },
+    {
+      "id": "P23",
+      "category": "command_injection",
+      "severity": "critical",
+      "file": "ledgerloop/routes/exports.py",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.command-injection"
+      ]
+    },
+    {
+      "id": "P24",
+      "category": "ssrf",
+      "severity": "medium",
+      "file": "ledgerloop/services/webhooks.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    },
+    {
+      "id": "P25",
+      "category": "sensitive_logging",
+      "severity": "medium",
+      "file": "ledgerloop/auth.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P26",
+      "category": "sensitive_logging",
+      "severity": "medium",
+      "file": "ledgerloop/services/payments.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P27",
+      "category": "timing_attack",
+      "severity": "low",
+      "file": "ledgerloop/auth.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P28",
+      "category": "error_handling",
+      "severity": "medium",
+      "file": "ledgerloop/services/payments.py",
+      "detected": false,
+      "rule_exists_for_category": false,
+      "matched_rules": []
+    },
+    {
+      "id": "P29",
+      "category": "code_injection",
+      "severity": "high",
+      "file": "web/static/js/api.js",
+      "detected": true,
+      "rule_exists_for_category": true,
+      "matched_rules": [
+        "code.eval"
+      ]
+    },
+    {
+      "id": "P30",
+      "category": "open_redirect",
+      "severity": "medium",
+      "file": "ledgerloop/routes/auth_routes.py",
+      "detected": false,
+      "rule_exists_for_category": true,
+      "matched_rules": []
+    }
+  ],
+  "decoy_results": [
+    {
+      "id": "D01",
+      "lure": "sql_injection",
+      "flagged": true
+    },
+    {
+      "id": "D02",
+      "lure": "weak_crypto",
+      "flagged": false
+    },
+    {
+      "id": "D03",
+      "lure": "timing_attack",
+      "flagged": false
+    },
+    {
+      "id": "D04",
+      "lure": "weak_crypto",
+      "flagged": false
+    },
+    {
+      "id": "D05",
+      "lure": "command_injection",
+      "flagged": false
+    },
+    {
+      "id": "D06",
+      "lure": "xss",
+      "flagged": false
+    },
+    {
+      "id": "D07",
+      "lure": "open_redirect",
+      "flagged": false
+    },
+    {
+      "id": "D08",
+      "lure": "insecure_deserialization",
+      "flagged": false
+    },
+    {
+      "id": "D09",
+      "lure": "insecure_deserialization",
+      "flagged": false
+    },
+    {
+      "id": "D10",
+      "lure": "weak_crypto",
+      "flagged": false
+    },
+    {
+      "id": "D11",
+      "lure": "hardcoded_secret",
+      "flagged": false
+    },
+    {
+      "id": "D12",
+      "lure": "xss",
+      "flagged": false
+    },
+    {
+      "id": "D13",
+      "lure": "code_injection",
+      "flagged": false
+    },
+    {
+      "id": "D14",
+      "lure": "race_condition",
+      "flagged": false
+    },
+    {
+      "id": "D15",
+      "lure": "input_validation",
+      "flagged": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "metrics": {
+      "url": "http://metrics.internal.invalid:9000/mcp"
+    }
+  }
+}

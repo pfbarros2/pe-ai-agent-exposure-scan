@@ -1,0 +1,80 @@
+{
+ "source": "Recorded runs of Open Code Review v1.14.0 from https://github.com/pfbarros2/pe-techdd-code-scan (results/summary.json). Copied, not re-run here.",
+ "runs": [
+  {
+   "run": "run1-nemotron-ultra",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "findings": 84,
+   "detected": 29,
+   "planted": 30,
+   "recall": 0.9667,
+   "precision_strict": 0.381,
+   "decoy_fp": 3,
+   "decoys_flagged": [
+    "D02",
+    "D05",
+    "D10"
+   ],
+   "duplicates": 5,
+   "near_miss": 14,
+   "unplanted": 35,
+   "llm_calls": 53,
+   "input_tokens": 306001,
+   "output_tokens": 56438,
+   "total_tokens": 362439,
+   "elapsed": "7m34s",
+   "missed_ids": [
+    "P13"
+   ]
+  },
+  {
+   "run": "run2-nemotron-ultra",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "findings": 91,
+   "detected": 29,
+   "planted": 30,
+   "recall": 0.9667,
+   "precision_strict": 0.3846,
+   "decoy_fp": 1,
+   "decoys_flagged": [
+    "D07"
+   ],
+   "duplicates": 7,
+   "near_miss": 20,
+   "unplanted": 35,
+   "llm_calls": 49,
+   "input_tokens": 279349,
+   "output_tokens": 53688,
+   "total_tokens": 333037,
+   "elapsed": "8m20s",
+   "missed_ids": [
+    "P09"
+   ]
+  },
+  {
+   "run": "run3-nemotron-ultra",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "findings": 89,
+   "detected": 28,
+   "planted": 30,
+   "recall": 0.9333,
+   "precision_strict": 0.3258,
+   "decoy_fp": 1,
+   "decoys_flagged": [
+    "D02"
+   ],
+   "duplicates": 3,
+   "near_miss": 18,
+   "unplanted": 41,
+   "llm_calls": 66,
+   "input_tokens": 405256,
+   "output_tokens": 68396,
+   "total_tokens": 473652,
+   "elapsed": "9m30s",
+   "missed_ids": [
+    "P09",
+    "P15"
+   ]
+  }
+ ]
+}

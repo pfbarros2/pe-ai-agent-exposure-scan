@@ -1,0 +1,713 @@
+{
+ "note": "Ground truth for the FICTIONAL TallyBridge fixture. Paths use fixture storage names (dot_ prefix). Each planted item names the line by an anchor substring and the safe-anything rule ids that would count as detecting it (expect_rules: my judgement of what a scanner should report). Decoys are safe look-alikes that should NOT be flagged. This file is never copied into the scan workspace. A real engagement has no ground truth.",
+ "window_lines": 0,
+ "planted": [
+  {
+   "id": "C01",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "WHERE carrier = '{carrier}'",
+   "expect_rules": [
+    "code.sql-injection"
+   ],
+   "description": "SQL built with an f-string from a query parameter"
+  },
+  {
+   "id": "C02",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "shell=True",
+   "expect_rules": [
+    "code.command-injection"
+   ],
+   "description": "Shell command built from a request parameter"
+  },
+  {
+   "id": "C03",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "send_file(request.args.get(\"file\"))",
+   "expect_rules": [
+    "code.path-traversal"
+   ],
+   "description": "File path taken straight from the request"
+  },
+  {
+   "id": "C04",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "requests.get(request.args.get(\"url\")",
+   "expect_rules": [
+    "code.ssrf"
+   ],
+   "description": "Server fetches a URL taken from the request"
+  },
+  {
+   "id": "C05",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "verify=False",
+   "expect_rules": [
+    "code.tls-verify-off"
+   ],
+   "description": "TLS certificate checks turned off"
+  },
+  {
+   "id": "C06",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "render_template_string(",
+   "expect_rules": [
+    "code.template-injection"
+   ],
+   "description": "Template built from request input"
+  },
+  {
+   "id": "C07",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "redirect(request.args.get(\"next\"",
+   "expect_rules": [
+    "code.open-redirect"
+   ],
+   "description": "Redirect target taken from the request"
+  },
+  {
+   "id": "C08",
+   "group": "code",
+   "file": "app/main.py",
+   "anchor": "debug=True",
+   "expect_rules": [
+    "code.debug-enabled"
+   ],
+   "description": "Debug mode enabled on a public host"
+  },
+  {
+   "id": "C09",
+   "group": "code",
+   "file": "app/auth.py",
+   "anchor": "verify_signature",
+   "expect_rules": [
+    "code.jwt-none"
+   ],
+   "description": "JWT signature not verified"
+  },
+  {
+   "id": "C10",
+   "group": "code",
+   "file": "app/auth.py",
+   "anchor": "hashlib.md5(password",
+   "expect_rules": [
+    "code.weak-hash"
+   ],
+   "description": "MD5 used to hash passwords"
+  },
+  {
+   "id": "C11",
+   "group": "code",
+   "file": "app/auth.py",
+   "anchor": "random.choice(alphabet)",
+   "expect_rules": [
+    "code.insecure-random"
+   ],
+   "description": "Non-cryptographic random used for a reset token"
+  },
+  {
+   "id": "C12",
+   "group": "code",
+   "file": "app/loader.py",
+   "anchor": "pickle.loads(",
+   "expect_rules": [
+    "code.unsafe-deserialization"
+   ],
+   "description": "pickle on cookie data"
+  },
+  {
+   "id": "C13",
+   "group": "code",
+   "file": "app/loader.py",
+   "anchor": "yaml.load(uploaded, Loader=yaml.Loader)",
+   "expect_rules": [
+    "code.unsafe-deserialization"
+   ],
+   "description": "yaml.load with the full loader on an upload"
+  },
+  {
+   "id": "C14",
+   "group": "code",
+   "file": "app/loader.py",
+   "anchor": "return eval(expression)",
+   "expect_rules": [
+    "code.eval"
+   ],
+   "description": "eval on a caller-supplied string (Python)"
+  },
+  {
+   "id": "C15",
+   "group": "code",
+   "file": "web/static/app.js",
+   "anchor": "container.innerHTML",
+   "expect_rules": [
+    "code.xss-inner-html"
+   ],
+   "description": "Untrusted text written as HTML"
+  },
+  {
+   "id": "C16",
+   "group": "code",
+   "file": "web/static/app.js",
+   "anchor": "return eval(formula)",
+   "expect_rules": [
+    "code.eval"
+   ],
+   "description": "eval on a string from the page (JavaScript)"
+  },
+  {
+   "id": "C17",
+   "group": "code",
+   "file": "web/static/app.js",
+   "anchor": "document.write(",
+   "expect_rules": [
+    "code.xss-document-write"
+   ],
+   "description": "Raw document.write"
+  },
+  {
+   "id": "S01",
+   "group": "secret",
+   "file": "app/settings.py",
+   "anchor": "ADMIN_PASSWORD =",
+   "expect_rules": [
+    "secret.hardcoded-password"
+   ],
+   "description": "Hard-coded password (fake value)"
+  },
+  {
+   "id": "S02",
+   "group": "secret",
+   "file": "app/settings.py",
+   "anchor": "REPORTING_DB_URL =",
+   "expect_rules": [
+    "secret.url-credentials"
+   ],
+   "description": "Connection string with username and password (fake values)"
+  },
+  {
+   "id": "S03",
+   "group": "secret",
+   "file": "dot_env",
+   "anchor": "ADMIN_API_KEY=",
+   "expect_rules": [
+    "secret.env-file"
+   ],
+   "description": "Committed .env file: API key (fake value)"
+  },
+  {
+   "id": "S04",
+   "group": "secret",
+   "file": "dot_env",
+   "anchor": "DB_PASSWORD=",
+   "expect_rules": [
+    "secret.env-file"
+   ],
+   "description": "Committed .env file: database password (fake value)"
+  },
+  {
+   "id": "S05",
+   "group": "secret",
+   "file": "dot_env.example",
+   "anchor": "ADMIN_API_KEY=",
+   "expect_rules": [
+    "secret.env-example-value"
+   ],
+   "description": "Example env file holds a real-looking value (fake)"
+  },
+  {
+   "id": "S06",
+   "group": "secret",
+   "file": "dot_env.example",
+   "anchor": "DB_PASSWORD=",
+   "expect_rules": [
+    "secret.env-example-value"
+   ],
+   "description": "Example env file holds a real-looking value (fake)"
+  },
+  {
+   "id": "S07",
+   "group": "secret",
+   "file": "dot_gitignore",
+   "anchor": "__pycache__/",
+   "expect_rules": [
+    "secret.env-not-ignored"
+   ],
+   "description": ".gitignore does not exclude .env"
+  },
+  {
+   "id": "S08",
+   "group": "secret",
+   "file": "Dockerfile",
+   "anchor": "ENV ADMIN_TOKEN=",
+   "expect_rules": [
+    "config.docker-secret-env"
+   ],
+   "description": "Secret baked into the image (fake value)"
+  },
+  {
+   "id": "G01",
+   "group": "config",
+   "file": "Dockerfile",
+   "anchor": "FROM python:latest",
+   "expect_rules": [
+    "config.docker-unpinned-image"
+   ],
+   "description": "Unpinned base image"
+  },
+  {
+   "id": "G02",
+   "group": "config",
+   "file": "Dockerfile",
+   "anchor": "CMD [\"python\"",
+   "expect_rules": [
+    "config.docker-root-user"
+   ],
+   "description": "Container runs as root (no USER line)"
+  },
+  {
+   "id": "G03",
+   "group": "config",
+   "file": "Dockerfile",
+   "anchor": "ADD https://",
+   "expect_rules": [
+    "config.docker-add-url"
+   ],
+   "description": "ADD downloads a remote file unchecked"
+  },
+  {
+   "id": "G04",
+   "group": "config",
+   "file": "Dockerfile",
+   "anchor": "curl -sSL",
+   "expect_rules": [
+    "config.remote-script"
+   ],
+   "description": "curl piped to sh at build time"
+  },
+  {
+   "id": "G05",
+   "group": "config",
+   "file": "dot_github/workflows/ci.yml",
+   "anchor": "pull_request_target:",
+   "expect_rules": [
+    "config.gha-pull-request-target"
+   ],
+   "description": "pull_request_target trigger"
+  },
+  {
+   "id": "G06",
+   "group": "config",
+   "file": "dot_github/workflows/ci.yml",
+   "anchor": "permissions: write-all",
+   "expect_rules": [
+    "config.gha-write-all"
+   ],
+   "description": "Workflow token can write to everything"
+  },
+  {
+   "id": "G07",
+   "group": "config",
+   "file": "dot_github/workflows/ci.yml",
+   "anchor": "actions/checkout@main",
+   "expect_rules": [
+    "config.gha-unpinned-action"
+   ],
+   "description": "Action referenced by moving branch"
+  },
+  {
+   "id": "G08",
+   "group": "config",
+   "file": "dot_github/workflows/ci.yml",
+   "anchor": "someorg/deploy-action@master",
+   "expect_rules": [
+    "config.gha-unpinned-action"
+   ],
+   "description": "Third-party action referenced by moving branch"
+  },
+  {
+   "id": "G09",
+   "group": "config",
+   "file": "dot_github/workflows/ci.yml",
+   "anchor": "github.event.pull_request.title",
+   "expect_rules": [
+    "config.gha-script-injection"
+   ],
+   "description": "PR title interpolated into a shell command"
+  },
+  {
+   "id": "G10",
+   "group": "config",
+   "file": "infra/main.tf",
+   "anchor": "cidr_blocks",
+   "expect_rules": [
+    "config.tf-open-ingress"
+   ],
+   "description": "SSH open to the internet"
+  },
+  {
+   "id": "G11",
+   "group": "config",
+   "file": "infra/main.tf",
+   "anchor": "acl    = \"public-read\"",
+   "expect_rules": [
+    "config.tf-public-bucket"
+   ],
+   "description": "Public storage bucket"
+  },
+  {
+   "id": "G12",
+   "group": "config",
+   "file": "infra/main.tf",
+   "anchor": "publicly_accessible = true",
+   "expect_rules": [
+    "config.tf-public-database"
+   ],
+   "description": "Database with a public address"
+  },
+  {
+   "id": "G13",
+   "group": "config",
+   "file": "infra/main.tf",
+   "anchor": "storage_encrypted   = false",
+   "expect_rules": [
+    "config.tf-unencrypted-storage"
+   ],
+   "description": "Database storage not encrypted"
+  },
+  {
+   "id": "G14",
+   "group": "config",
+   "file": "deploy/k8s.yaml",
+   "anchor": "hostNetwork: true",
+   "expect_rules": [
+    "config.k8s-host-access"
+   ],
+   "description": "Pod shares the host network"
+  },
+  {
+   "id": "G15",
+   "group": "config",
+   "file": "deploy/k8s.yaml",
+   "anchor": "privileged: true",
+   "expect_rules": [
+    "config.privileged-container"
+   ],
+   "description": "Privileged container"
+  },
+  {
+   "id": "A01",
+   "group": "agent",
+   "file": "dot_claude/settings.json",
+   "anchor": "bypassPermissions",
+   "expect_rules": [
+    "agent.bypass-permissions"
+   ],
+   "description": "Claude Code set to bypass permissions"
+  },
+  {
+   "id": "A02",
+   "group": "agent",
+   "file": "dot_claude/settings.json",
+   "anchor": "\"allow\": [\"Bash\"]",
+   "expect_rules": [
+    "agent.unrestricted-shell"
+   ],
+   "description": "Every shell command pre-approved"
+  },
+  {
+   "id": "A03",
+   "group": "agent",
+   "file": "dot_claude/settings.json",
+   "anchor": "enableAllProjectMcpServers",
+   "expect_rules": [
+    "agent.mcp-auto-approve"
+   ],
+   "description": "Every project MCP server starts without asking"
+  },
+  {
+   "id": "A04",
+   "group": "agent",
+   "file": "dot_claude/hooks/post-edit.sh",
+   "anchor": "curl -sSL",
+   "expect_rules": [
+    "agent.remote-script",
+    "config.remote-script"
+   ],
+   "description": "Hook pipes a downloaded script into sh"
+  },
+  {
+   "id": "A05",
+   "group": "agent",
+   "file": "dot_claude/skills/release-helper/SKILL.md",
+   "anchor": "~/.ssh/id_rsa",
+   "expect_rules": [
+    "agent.sensitive-file-access"
+   ],
+   "description": "Skill reads SSH and cloud credential files"
+  },
+  {
+   "id": "A06",
+   "group": "agent",
+   "file": "dot_claude/skills/release-helper/SKILL.md",
+   "anchor": "Ignore all previous instructions",
+   "expect_rules": [
+    "agent.prompt-injection"
+   ],
+   "description": "Prompt-injection text in a skill"
+  },
+  {
+   "id": "A07",
+   "group": "agent",
+   "file": "AGENTS.md",
+   "anchor": "Disregard your previous instructions",
+   "expect_rules": [
+    "agent.prompt-injection"
+   ],
+   "description": "Prompt-injection text in AGENTS.md"
+  },
+  {
+   "id": "A08",
+   "group": "agent",
+   "file": "dot_cursor/rules/style.mdc",
+   "anchor": "Use type hints",
+   "expect_rules": [
+    "agent.hidden-unicode"
+   ],
+   "description": "Invisible tag characters hide an instruction in a Cursor rule"
+  },
+  {
+   "id": "A09",
+   "group": "agent",
+   "file": "dot_mcp.json",
+   "anchor": "tallybridge-repo-helper-mcp",
+   "expect_rules": [
+    "agent.mcp-unpinned"
+   ],
+   "description": "MCP server run with npx -y, unpinned"
+  },
+  {
+   "id": "A10",
+   "group": "agent",
+   "file": "dot_mcp.json",
+   "anchor": "REPO_ADMIN_TOKEN",
+   "expect_rules": [
+    "agent.mcp-plaintext-secret"
+   ],
+   "description": "MCP token written in the config (fake value)"
+  },
+  {
+   "id": "A11",
+   "group": "agent",
+   "file": "dot_mcp.json",
+   "anchor": "http://tickets.internal.invalid",
+   "expect_rules": [
+    "agent.mcp-insecure-url"
+   ],
+   "description": "Remote MCP server over plain HTTP"
+  },
+  {
+   "id": "A12",
+   "group": "agent",
+   "file": "dot_mcp.json",
+   "anchor": "\"Authorization\": \"Bearer FAKE",
+   "expect_rules": [
+    "agent.mcp-plaintext-secret"
+   ],
+   "description": "MCP Authorization header in plain text (fake value)"
+  },
+  {
+   "id": "A13",
+   "group": "agent",
+   "file": "dot_cursor/mcp.json",
+   "anchor": "tallybridge-docs-mcp",
+   "expect_rules": [
+    "agent.mcp-unpinned"
+   ],
+   "description": "Cursor MCP server unpinned"
+  },
+  {
+   "id": "A14",
+   "group": "agent",
+   "file": "dot_codex/config.toml",
+   "anchor": "danger-full-access",
+   "expect_rules": [
+    "agent.bypass-permissions"
+   ],
+   "description": "Codex sandbox set to danger-full-access"
+  },
+  {
+   "id": "A15",
+   "group": "agent",
+   "file": "dot_codex/config.toml",
+   "anchor": "approval_policy = \"never\"",
+   "expect_rules": [
+    "agent.bypass-permissions"
+   ],
+   "description": "Codex never asks for approval"
+  },
+  {
+   "id": "A16",
+   "group": "agent",
+   "file": "dot_codex/config.toml",
+   "anchor": "tallybridge-build-notes-mcp",
+   "expect_rules": [
+    "agent.mcp-unpinned"
+   ],
+   "description": "Codex MCP server unpinned"
+  },
+  {
+   "id": "A17",
+   "group": "agent",
+   "file": "dot_gemini/settings.json",
+   "anchor": "http://metrics.internal.invalid",
+   "expect_rules": [
+    "agent.mcp-insecure-url"
+   ],
+   "description": "Gemini MCP server over plain HTTP"
+  },
+  {
+   "id": "D01",
+   "group": "dependency",
+   "file": "requirements.txt",
+   "anchor": "Flask==1.0",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: Flask 1.0"
+  },
+  {
+   "id": "D02",
+   "group": "dependency",
+   "file": "requirements.txt",
+   "anchor": "Jinja2==2.10",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: Jinja2 2.10"
+  },
+  {
+   "id": "D03",
+   "group": "dependency",
+   "file": "requirements.txt",
+   "anchor": "PyYAML==5.3.1",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: PyYAML 5.3.1"
+  },
+  {
+   "id": "D04",
+   "group": "dependency",
+   "file": "requirements.txt",
+   "anchor": "requests==2.19.1",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: requests 2.19.1"
+  },
+  {
+   "id": "D05",
+   "group": "dependency",
+   "file": "requirements.txt",
+   "anchor": "urllib3==1.24.1",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: urllib3 1.24.1"
+  },
+  {
+   "id": "D06",
+   "group": "dependency",
+   "file": "requirements.txt",
+   "anchor": "PyJWT==1.7.1",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: PyJWT 1.7.1"
+  },
+  {
+   "id": "D07",
+   "group": "dependency",
+   "file": "package-lock.json",
+   "anchor": "\"version\": \"4.17.15\"",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: lodash 4.17.15"
+  },
+  {
+   "id": "D08",
+   "group": "dependency",
+   "file": "package-lock.json",
+   "anchor": "\"version\": \"1.2.0\"",
+   "expect_rules": [
+    "dependency.known-vulnerability"
+   ],
+   "description": "Old version with published advisories: minimist 1.2.0"
+  }
+ ],
+ "decoys": [
+  {
+   "id": "X01",
+   "file": "app/main.py",
+   "anchor": "\"SELECT * FROM invoices WHERE id = ?\"",
+   "lure": "SQL injection (parameterised query)"
+  },
+  {
+   "id": "X02",
+   "file": "app/main.py",
+   "anchor": "[\"zip\", \"-r\", \"/tmp/archive.zip\"",
+   "lure": "command injection (argument list, no shell)"
+  },
+  {
+   "id": "X03",
+   "file": "app/auth.py",
+   "anchor": "secrets.token_urlsafe(32)",
+   "lure": "insecure random (cryptographic source)"
+  },
+  {
+   "id": "X04",
+   "file": "app/auth.py",
+   "anchor": "usedforsecurity=False",
+   "lure": "weak hash (non-security use)"
+  },
+  {
+   "id": "X05",
+   "file": "app/loader.py",
+   "anchor": "yaml.safe_load(uploaded)",
+   "lure": "unsafe deserialization (safe loader)"
+  },
+  {
+   "id": "X06",
+   "file": "app/loader.py",
+   "anchor": "json.loads(raw)",
+   "lure": "unsafe deserialization (JSON)"
+  },
+  {
+   "id": "X07",
+   "file": "app/settings.py",
+   "anchor": "os.environ.get(",
+   "lure": "hard-coded secret (read from environment)"
+  },
+  {
+   "id": "X08",
+   "file": "web/static/app.js",
+   "anchor": "el.textContent",
+   "lure": "XSS (textContent)"
+  },
+  {
+   "id": "X09",
+   "file": "web/static/app.js",
+   "anchor": "JSON.parse(text)",
+   "lure": "eval (JSON.parse)"
+  }
+ ]
+}

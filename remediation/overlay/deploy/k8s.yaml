@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tallybridge-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tallybridge-api
+  template:
+    metadata:
+      labels:
+        app: tallybridge-api
+    spec:
+      containers:
+        - name: api
+          image: registry.example.invalid/tallybridge/api:1.4.2
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true

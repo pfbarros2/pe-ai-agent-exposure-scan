@@ -1,0 +1,36 @@
+{
+  "findings": [
+    {
+      "rule": "dependency.known-vulnerability",
+      "family": "dependency",
+      "severity": "medium",
+      "path": "package-lock.json",
+      "line": 16,
+      "message": "lodash 4.18.0 has known vulnerabilities: GHSA-f23m-r3pf-42rh (lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt)",
+      "fix": "Upgrade lodash to 4.18.1, the version checked against the advisories; consult their affected ranges before choosing a later release.",
+      "snippet": "lodash@4.18.0 (npm)",
+      "cwe": "CWE-1395",
+      "owasp": "A06:2021 Vulnerable and Outdated Components",
+      "learn_more": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+    },
+    {
+      "rule": "dependency.known-vulnerability",
+      "family": "dependency",
+      "severity": "high",
+      "path": "requirements.txt",
+      "line": 6,
+      "message": "PyJWT 2.14.0 has known vulnerabilities: GHSA-x33g-cr3x-6449 (PyJWT accepts inconsistent OKP x/d JWKs, causing public/private key identity confusion); GHSA-42vr-xj54-vc7v (PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / veri)",
+      "fix": "Upgrade PyJWT to 2.15.0, the version checked against the advisories; consult their affected ranges before choosing a later release.",
+      "snippet": "PyJWT@2.14.0 (PyPI)",
+      "cwe": "CWE-1395",
+      "owasp": "A06:2021 Vulnerable and Outdated Components",
+      "learn_more": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
+    }
+  ],
+  "files_scanned": 22,
+  "packages_checked": 8,
+  "elapsed_ms": 34035,
+  "dependency_check": {
+    "status": "done"
+  }
+}
