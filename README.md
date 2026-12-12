@@ -2,6 +2,8 @@
 
 > **Prototype.** This is a demonstration built on synthetic data only. It is not production software, it is not a security certification or an assurance opinion, and it has not been validated for real use. See [Limitations](#limitations-and-caveats).
 
+![Results summary: findings by severity before and after, and planted flaws detected by area](docs/results-summary.svg)
+
 **A measured trial of a "code and AI-agent exposure scan" as a technical due diligence add-on for private-equity deal teams and portfolio CTOs.**
 
 It runs [safe-anything](https://github.com/erkamyaman/safe-anything) (MIT, Rust, **pinned to v1.2.1**), unmodified, on a **fictional** portfolio company with flaws planted on purpose: code flaws, fake secrets, risky CI, container and cloud config, vulnerable dependencies, and a risky AI-agent and MCP setup (Claude Code, Codex, Cursor, Gemini CLI). The real scanner output is then turned into a severity-ranked investment-committee exhibit with remediation estimates (labelled as illustrative assumptions) and a before/after re-scan view for exit readiness.
